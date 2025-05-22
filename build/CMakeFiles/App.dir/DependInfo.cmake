@@ -8,10 +8,10 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/xaninhozzz/Desktop/uni/da/projeto2_da/DA2025_PRJ2_G01_03/src/Algorithms.cpp" "CMakeFiles/App.dir/src/Algorithms.cpp.o" "gcc" "CMakeFiles/App.dir/src/Algorithms.cpp.o.d"
-  "/home/xaninhozzz/Desktop/uni/da/projeto2_da/DA2025_PRJ2_G01_03/src/Data.cpp" "CMakeFiles/App.dir/src/Data.cpp.o" "gcc" "CMakeFiles/App.dir/src/Data.cpp.o.d"
-  "/home/xaninhozzz/Desktop/uni/da/projeto2_da/DA2025_PRJ2_G01_03/src/Menu.cpp" "CMakeFiles/App.dir/src/Menu.cpp.o" "gcc" "CMakeFiles/App.dir/src/Menu.cpp.o.d"
-  "/home/xaninhozzz/Desktop/uni/da/projeto2_da/DA2025_PRJ2_G01_03/src/main.cpp" "CMakeFiles/App.dir/src/main.cpp.o" "gcc" "CMakeFiles/App.dir/src/main.cpp.o.d"
+  "/home/anacastanheiros/Desktop/leic/DA/DA2025_PRJ2_G01_03./src/Algorithms.cpp" "CMakeFiles/App.dir/src/Algorithms.cpp.o" "gcc" "CMakeFiles/App.dir/src/Algorithms.cpp.o.d"
+  "/home/anacastanheiros/Desktop/leic/DA/DA2025_PRJ2_G01_03./src/Data.cpp" "CMakeFiles/App.dir/src/Data.cpp.o" "gcc" "CMakeFiles/App.dir/src/Data.cpp.o.d"
+  "/home/anacastanheiros/Desktop/leic/DA/DA2025_PRJ2_G01_03./src/Menu.cpp" "CMakeFiles/App.dir/src/Menu.cpp.o" "gcc" "CMakeFiles/App.dir/src/Menu.cpp.o.d"
+  "/home/anacastanheiros/Desktop/leic/DA/DA2025_PRJ2_G01_03./src/main.cpp" "CMakeFiles/App.dir/src/main.cpp.o" "gcc" "CMakeFiles/App.dir/src/main.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.
