@@ -162,45 +162,55 @@ Solution runDynamicProgramming(const Truck& truck, const std::vector<Pallet>& pa
 
 unsigned int knapsackDP(const std::vector<unsigned int>& values, const std::vector<unsigned int>& weights,
                         unsigned int n, unsigned int maxWeight, std::vector<bool>& usedItems) {
-    std::vector<std::vector<unsigned int>> maxValue(n, std::vector<unsigned int>(maxWeight + 1, 0));
+    // dp[i][k] = pair<maxProfit, minPalletsCount>
+    std::vector<std::vector<std::pair<unsigned int, unsigned int>>> dp(n, std::vector<std::pair<unsigned int, unsigned int>>(maxWeight + 1, {0, 0}));
 
+    // Initialize for i = 0
     for (unsigned int k = 0; k <= maxWeight; ++k) {
-        maxValue[0][k] = (k >= weights[0]) ? values[0] : 0;
+        if (k >= weights[0]) dp[0][k] = {values[0], 1};
+        else dp[0][k] = {0, 0};
     }
 
+    // Fill DP table
     for (unsigned int i = 1; i < n; ++i) {
-        for (unsigned int k = 1; k <= maxWeight; ++k) {
-            if (k < weights[i]) {
-                maxValue[i][k] = maxValue[i - 1][k];
+        for (unsigned int k = 0; k <= maxWeight; ++k) {
+            // Option 1: don't take item i
+            auto option1 = dp[i - 1][k];
+
+            // Option 2: take item i (if fits)
+            std::pair<unsigned int, unsigned int> option2 = {0, 0};
+            if (k >= weights[i]) {
+                auto prev = dp[i - 1][k - weights[i]];
+                option2.first = prev.first + values[i];
+                option2.second = prev.second + 1;
+            }
+
+            // Choose better option
+            if (option2.first > option1.first ||
+               (option2.first == option1.first && option2.second < option1.second)) {
+                dp[i][k] = option2;
             } else {
-                maxValue[i][k] = std::max(
-                    maxValue[i - 1][k],
-                    maxValue[i - 1][k - weights[i]] + values[i]
-                );
+                dp[i][k] = option1;
             }
         }
     }
 
+    // Backtracking to find used items
     usedItems.assign(n, false);
     unsigned int remainingWeight = maxWeight;
-
     for (int i = n - 1; i > 0; --i) {
-        if (maxValue[i][remainingWeight] != maxValue[i - 1][remainingWeight]) {
+        if (dp[i][remainingWeight] != dp[i - 1][remainingWeight]) {
             usedItems[i] = true;
             remainingWeight -= weights[i];
         }
     }
-    if (remainingWeight >= weights[0] && maxValue[0][remainingWeight] != 0)
+    if (remainingWeight >= weights[0] && dp[0][remainingWeight].first != 0)
         usedItems[0] = true;
 
-    /*
-    unsigned int totalWeight = 0;
-    for (unsigned int i = 0; i < n; ++i)
-        if (usedItems[i]) totalWeight += weights[i];
-    std::cout << "Total selected weight: " << totalWeight << "\n";
-    */
-    return maxValue[n - 1][maxWeight];
+    return dp[n - 1][maxWeight].first;
 }
+
+
 
 Solution runGreedy(const Truck& truck, const std::vector<Pallet>& pallets) {
     const unsigned int n = pallets.size();
