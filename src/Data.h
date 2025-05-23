@@ -23,6 +23,6 @@ struct Solution {
     std::vector<int> pallets; // IDs of selected pallets
 };
 
-bool parseDataset(const std::string& datasetId, Truck& truck, std::vector<Pallet>& pallets);
+bool parseDataset(const std::string& truckFilePath, const std::string& palletsFilePath, Truck& truck, std::vector<Pallet>& pallets);
 
 #endif //DATA_H

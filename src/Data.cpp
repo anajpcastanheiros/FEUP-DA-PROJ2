@@ -7,13 +7,12 @@
 #include <sstream>
 #include <iostream>
 
-bool parseDataset(const std::string& datasetId, Truck& truck, std::vector<Pallet>& pallets) {
-    std::string base = "../data/datasets/"; // or adjust to your actual path
-    std::ifstream truckFile(base + "TruckAndPallets_" + datasetId + ".csv");
-    std::ifstream palletsFile(base + "Pallets_" + datasetId + ".csv");
+bool parseDataset(const std::string& truckFilePath, const std::string& palletsFilePath, Truck& truck, std::vector<Pallet>& pallets) {
+    std::ifstream truckFile(truckFilePath);
+    std::ifstream palletsFile(palletsFilePath);
 
     if (!truckFile.is_open() || !palletsFile.is_open()) {
-        std::cerr << "Error opening dataset files.\n";
+        std::cerr << "Error opening dataset files: " << truckFilePath << " or " << palletsFilePath << "\n";
         return false;
     }
 
@@ -23,7 +22,7 @@ bool parseDataset(const std::string& datasetId, Truck& truck, std::vector<Pallet
     std::getline(truckFile, line); // Skip header
     if (std::getline(truckFile, line)) {
         std::stringstream ss(line);
-        std::string cap, pal;
+        std::string cap;
         std::getline(ss, cap, ',');
         truck.capacity = std::stoi(cap);
     }
@@ -44,3 +43,4 @@ bool parseDataset(const std::string& datasetId, Truck& truck, std::vector<Pallet
 
     return true;
 }
+

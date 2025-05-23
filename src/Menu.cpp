@@ -1,6 +1,7 @@
 #include "Menu.h"
 #include "Algorithms.h"
 #include <iostream>
+#include <limits>
 
 using namespace std;
 
@@ -26,16 +27,58 @@ void Menu::displayMainMenu() {
     }
 }
 
-void Menu::loadDataset() {
-    cout << "Enter dataset ID: ";
-    cin >> datasetId;
-    if (stoi(datasetId) < 10) datasetId = '0' + datasetId;
-    if (parseDataset(datasetId, truck, pallets)) {
-        cout << "\n Dataset loaded successfully.\n";
+bool Menu::loadDataset() {
+    std::string choice;
+    std::cout << "Select dataset option:\n";
+    std::cout << "1. Predefined dataset\n";
+    std::cout << "2. Custom dataset\n";
+    std::cout << "Enter choice (1-2): ";
+    std::getline(std::cin >> std::ws, choice);
+
+    std::string truckFilePath, palletsFilePath;
+
+    if (choice == "1") {
+        std::string datasetId;
+        std::cout << "Enter dataset ID (e.g., 01, 05, 10): ";
+        std::getline(std::cin >> std::ws, datasetId);
+
+        int idNum = std::stoi(datasetId);
+        if (idNum < 10 && datasetId.size() == 1)
+            datasetId = "0" + datasetId;
+
+        std::string basePath = (idNum >= 1 && idNum <= 4) ? "../data/datasets/" : "../data/datasets-extra/";
+
+        truckFilePath = basePath + "TruckAndPallets_" + datasetId + ".csv";
+        palletsFilePath = basePath + "Pallets_" + datasetId + ".csv";
+    } else if (choice == "2") {
+        std::string customFolder;
+        std::cout << "Enter custom folder inside data/: ";
+        std::getline(std::cin >> std::ws, customFolder);
+        std::string basePath = "data/" + customFolder + "/";
+
+        std::string truckFileName, palletsFileName;
+        std::cout << "Enter truck file name (e.g., Truck.csv): ";
+        std::getline(std::cin >> std::ws, truckFileName);
+        std::cout << "Enter pallets file name (e.g., Pallets.csv): ";
+        std::getline(std::cin >> std::ws, palletsFileName);
+
+        truckFilePath = basePath + truckFileName;
+        palletsFilePath = basePath + palletsFileName;
     } else {
-        cout << "\n Failed to load dataset.\n";
+        std::cout << "Invalid choice.\n";
+        return false;
     }
+
+    bool success = parseDataset(truckFilePath, palletsFilePath, truck, pallets);
+    if (success) {
+        std::cout << "\nDataset loaded successfully.\n";
+    } else {
+        std::cout << "\nFailed to load dataset.\n";
+    }
+    return success;
 }
+
+
 
 void Menu::selectAlgorithm() {
     cout << "\n==== Choose Algorithm ====\n";
@@ -47,6 +90,28 @@ void Menu::selectAlgorithm() {
     cout << "Select an option: ";
 
     cin >> algorithmChoice;
+
+    if (algorithmChoice == 1 && pallets.size() > 20) {
+        char proceed;
+        while (true) {
+            cout << "\nWarning: Brute-force (Classic or Backtracking) is not recommended for more than 20 pallets (current: "
+                 << pallets.size() << ").\n";
+            cout << "It may take a very long time to complete.\n";
+            cout << "Do you want to proceed anyway? (y/n): ";
+            cin >> proceed;
+            cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+            if (proceed == 'y' || proceed == 'Y') break;
+            else if (proceed == 'n' || proceed == 'N') {
+                cout << "Algorithm selection canceled.\n";
+                algorithmChoice = -1;
+                return;
+            } else {
+                cout << "Invalid input. Please type 'y' or 'n'.\n";
+            }
+        }
+    }
+
 
     if (algorithmChoice > 0 && algorithmChoice <= 4) {
         cout << "\n Algorithm selected successfully.\n";
@@ -77,7 +142,6 @@ void Menu::runAlgorithm() {
             cin >> bruteForceOption;
             if (bruteForceOption == 1) {result = runBruteForce(truck, pallets); break;}
             result = runBruteForceBacktracking(truck, pallets); break;
-
 
         case 2: result = runDynamicProgramming(truck, pallets); break;
         case 3: result = runGreedy(truck, pallets); break;

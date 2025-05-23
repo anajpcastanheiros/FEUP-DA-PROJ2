@@ -11,7 +11,7 @@ private:
     std::vector<Pallet> pallets;
     Solution result;
 
-    void loadDataset();
+    bool loadDataset();
     void selectAlgorithm();
     void runAlgorithm();
 
