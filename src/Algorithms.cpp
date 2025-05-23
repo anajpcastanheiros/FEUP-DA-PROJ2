@@ -88,7 +88,8 @@ Solution runBruteForceBacktracking(const Truck& truck, const std::vector<Pallet>
     std::cout << "\nRunning Brute-Force with Backtracking...\n";
 
     const unsigned int n = pallets.size();
-    std::vector<unsigned int> values(n), weights(n);
+    std::vector<unsigned long long> values(n);
+    std::vector<unsigned int> weights(n);
     std::vector<bool> usedItems(n, false);
 
     for (unsigned int i = 0; i < n; ++i) {
@@ -96,16 +97,17 @@ Solution runBruteForceBacktracking(const Truck& truck, const std::vector<Pallet>
         weights[i] = pallets[i].weight;
     }
 
-    // Backtracking arrays
     std::vector<bool> curItems(n, false);
-    unsigned int maxValue = 0;
 
-    // Call recursive function
-    std::function<void(unsigned int, unsigned int, unsigned int)> knapsackBTRec;
-    knapsackBTRec = [&](unsigned int curIndex, unsigned int remainingWeight, unsigned int curValue) {
+    unsigned long long maxValue = 0;
+    unsigned int minItems = n + 1;
+
+    std::function<void(unsigned int, unsigned int, unsigned long long, unsigned int)> knapsackBTRec;
+    knapsackBTRec = [&](unsigned int curIndex, unsigned int remainingWeight, unsigned long long curValue, unsigned int curCount) {
         if (curIndex == n) {
-            if (curValue > maxValue) {
+            if (curValue > maxValue || (curValue == maxValue && curCount < minItems)) {
                 maxValue = curValue;
+                minItems = curCount;
                 usedItems = curItems;
             }
             return;
@@ -113,16 +115,15 @@ Solution runBruteForceBacktracking(const Truck& truck, const std::vector<Pallet>
 
         if (weights[curIndex] <= remainingWeight) {
             curItems[curIndex] = true;
-            knapsackBTRec(curIndex + 1, remainingWeight - weights[curIndex], curValue + values[curIndex]);
+            knapsackBTRec(curIndex + 1, remainingWeight - weights[curIndex], curValue + values[curIndex], curCount + 1);
             curItems[curIndex] = false;
         }
 
-        knapsackBTRec(curIndex + 1, remainingWeight, curValue);
+        knapsackBTRec(curIndex + 1, remainingWeight, curValue, curCount);
     };
 
-    knapsackBTRec(0, truck.capacity, 0);
+    knapsackBTRec(0, truck.capacity, 0, 0);
 
-    // Build the solution
     Solution sol;
     sol.totalProfit = maxValue;
     for (unsigned int i = 0; i < n; ++i) {
@@ -133,6 +134,7 @@ Solution runBruteForceBacktracking(const Truck& truck, const std::vector<Pallet>
 
     return sol;
 }
+
 
 Solution runDynamicProgramming(const Truck& truck, const std::vector<Pallet>& pallets) {
     const unsigned int n = pallets.size();
