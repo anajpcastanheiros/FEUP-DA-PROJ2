@@ -211,7 +211,7 @@ unsigned int knapsackDP(const std::vector<unsigned int>& values, const std::vect
 }
 
 
-
+/*
 Solution runGreedy(const Truck& truck, const std::vector<Pallet>& pallets) {
     const unsigned int n = pallets.size();
     std::vector<unsigned int> values(n), weights(n);
@@ -244,6 +244,9 @@ unsigned int knapsackGreedy(const std::vector<unsigned int>& values,
     std::sort(P.begin(), P.end(), [&](unsigned int i, unsigned int j) {
         double r1 = static_cast<double>(values[i]) / weights[i];
         double r2 = static_cast<double>(values[j]) / weights[j];
+        if (r1 == r2) {
+            return weights[i] < weights[j];  // tie-breaker: prefer lighter pallet
+        }
         return r1 > r2;
     });
 
@@ -261,6 +264,109 @@ unsigned int knapsackGreedy(const std::vector<unsigned int>& values,
 
     return totalProfit;
 }
+*/
+
+unsigned int knapsackGreedy(const std::vector<unsigned int>& values,
+                            const std::vector<unsigned int>& weights,
+                            unsigned int n, unsigned int maxWeight,
+                            std::vector<bool>& usedItems) {
+
+    std::vector<unsigned int> P(n);
+    for (unsigned int i = 0; i < n; ++i) P[i] = i;
+
+    // Sort by ratio descending, tie-break heavier pallet first, then smaller pallet ID
+    std::sort(P.begin(), P.end(), [&](unsigned int i, unsigned int j) {
+        double r1 = static_cast<double>(values[i]) / weights[i];
+        double r2 = static_cast<double>(values[j]) / weights[j];
+        if (r1 != r2) return r1 > r2;
+        if (weights[i] != weights[j]) return weights[i] > weights[j];
+        return i < j;  // smaller pallet ID last tie-break
+    });
+
+	std::cout << "Sorted pallets order by index (ID): ";
+	for (auto idx : P) {
+    	std::cout << (idx + 1) << " ";  // assuming pallet ID = idx + 1
+	}
+	std::cout << std::endl;
+
+    usedItems.assign(n, false);
+    std::vector<bool> currentUsed(n, false);
+
+    unsigned int totalWeight = 0, totalProfit = 0;
+    unsigned int maxProfit = 0;
+    unsigned int minCount = n + 1;
+    std::vector<unsigned int> bestPalletIDs;
+    std::vector<bool> bestUsedItems(n, false);
+
+    for (unsigned int i = 0; i < n; ++i) {
+        unsigned int idx = P[i];
+        if (totalWeight + weights[idx] <= maxWeight) {
+            currentUsed[idx] = true;
+            totalWeight += weights[idx];
+            totalProfit += values[idx];
+
+            // Build current pallet IDs (+1 for real IDs starting at 1)
+            std::vector<unsigned int> currentPalletIDs;
+            for (unsigned int j = 0; j < n; ++j) {
+                if (currentUsed[j]) currentPalletIDs.push_back(j + 1);
+            }
+            std::sort(currentPalletIDs.begin(), currentPalletIDs.end());
+
+            unsigned int currentCount = currentPalletIDs.size();
+
+            bool updateBest = false;
+
+            if (totalProfit > maxProfit) {
+                updateBest = true;
+            } else if (totalProfit == maxProfit) {
+                if (currentCount < minCount) {
+                    updateBest = true;
+                } else if (currentCount == minCount) {
+                    std::vector<unsigned int> sortedBest = bestPalletIDs;
+                    std::sort(sortedBest.begin(), sortedBest.end());
+                    if (std::lexicographical_compare(
+                            currentPalletIDs.begin(), currentPalletIDs.end(),
+                            sortedBest.begin(), sortedBest.end())) {
+                        updateBest = true;
+                    }
+                }
+            }
+
+            if (updateBest) {
+                maxProfit = totalProfit;
+                minCount = currentCount;
+                bestPalletIDs = currentPalletIDs;
+                bestUsedItems = currentUsed;
+            }
+        }
+    }
+
+    usedItems = bestUsedItems;
+    return maxProfit;
+}
+
+Solution runGreedy(const Truck& truck, const std::vector<Pallet>& pallets) {
+    const unsigned int n = pallets.size();
+    std::vector<unsigned int> values(n), weights(n);
+    std::vector<bool> usedItems(n, false);
+
+    for (unsigned int i = 0; i < n; ++i) {
+        values[i] = pallets[i].profit;
+        weights[i] = pallets[i].weight;
+    }
+
+    unsigned int profit = knapsackGreedy(values, weights, n, truck.capacity, usedItems);
+
+    Solution sol;
+    sol.totalProfit = profit;
+    for (unsigned int i = 0; i < n; ++i) {
+        if (usedItems[i]) sol.pallets.push_back(pallets[i].id);
+    }
+
+    return sol;
+}
+
+
 
 
 
