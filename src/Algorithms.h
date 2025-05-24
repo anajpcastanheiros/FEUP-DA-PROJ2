@@ -12,6 +12,7 @@ Solution runBruteForceBacktracking(const Truck& truck, const std::vector<Pallet>
 Solution runDynamicProgramming(const Truck& truck, const std::vector<Pallet>& pallets);
 unsigned int knapsackDP(const std::vector<unsigned int>& values,
                         const std::vector<unsigned int>& weights,
+						const std::vector<unsigned int>& palletIDs,
                         unsigned int n, unsigned int maxWeight,
                         std::vector<bool>& usedItems);
 Solution runGreedy(const Truck& truck, const std::vector<Pallet>& pallets);

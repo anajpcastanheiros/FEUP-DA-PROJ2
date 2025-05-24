@@ -5,6 +5,7 @@
 #include "Algorithms.h"
 #include <iostream>
 #include <functional>
+#include <climits>
 
 Solution runBruteForce(const Truck& truck, const std::vector<Pallet>& pallets) {
     std::cout << "\n Running Brute-Force algorithm...\n";
@@ -21,11 +22,13 @@ Solution runBruteForce(const Truck& truck, const std::vector<Pallet>& pallets) {
         weights[i] = pallets[i].weight;
     }
 
+	/*
 	for (unsigned int i = 0; i < n; ++i) {
     std::cout << "Pallet ID: " << pallets[i].id
               << " Weight: " << pallets[i].weight
               << " Profit: " << pallets[i].profit << "\n";
 	}
+	*/
 
     unsigned long long maxWeight = truck.capacity;
     unsigned long long maxValue = 0;
@@ -51,14 +54,32 @@ Solution runBruteForce(const Truck& truck, const std::vector<Pallet>& pallets) {
                 if (curCandidate[k]) currentCount++;
             }
 
-            if (!foundSol || totalValue > maxValue || (totalValue == maxValue && currentCount < minItems)) {
-                foundSol = true;
-                maxValue = totalValue;
-                minItems = currentCount;
-                for (unsigned int k = 0; k < n; ++k) {
-                    usedItems[k] = curCandidate[k];
-                }
-            }
+            static unsigned int minPalletID = UINT_MAX; // initialize somewhere before loop
+
+if (!foundSol ||
+    totalValue > maxValue ||
+    (totalValue == maxValue && currentCount < minItems) ||
+    (totalValue == maxValue && currentCount == minItems /* current candidate's min pallet ID < minPalletID */))
+{
+    // Find min pallet id in current candidate
+    unsigned int curMinID = UINT_MAX;
+    for (unsigned int k = 0; k < n; ++k) {
+        if (curCandidate[k] && pallets[k].id < curMinID) {
+            curMinID = pallets[k].id;
+        }
+    }
+
+    if (!foundSol || totalValue > maxValue || currentCount < minItems || curMinID < minPalletID) {
+        foundSol = true;
+        maxValue = totalValue;
+        minItems = currentCount;
+        minPalletID = curMinID;
+        for (unsigned int k = 0; k < n; ++k) {
+            usedItems[k] = curCandidate[k];
+        }
+    }
+}
+
         }
 
         // Generate next candidate
@@ -102,25 +123,44 @@ Solution runBruteForceBacktracking(const Truck& truck, const std::vector<Pallet>
     unsigned long long maxValue = 0;
     unsigned int minItems = n + 1;
 
-    std::function<void(unsigned int, unsigned int, unsigned long long, unsigned int)> knapsackBTRec;
-    knapsackBTRec = [&](unsigned int curIndex, unsigned int remainingWeight, unsigned long long curValue, unsigned int curCount) {
-        if (curIndex == n) {
-            if (curValue > maxValue || (curValue == maxValue && curCount < minItems)) {
+    unsigned int minPalletID = UINT_MAX; // declare before recursion starts
+
+std::function<void(unsigned int, unsigned int, unsigned long long, unsigned int)> knapsackBTRec;
+knapsackBTRec = [&](unsigned int curIndex, unsigned int remainingWeight, unsigned long long curValue, unsigned int curCount) {
+    if (curIndex == n) {
+        if (curValue > maxValue ||
+            (curValue == maxValue && curCount < minItems) ||
+            (curValue == maxValue && curCount == minItems)) {
+
+            unsigned int curMinID = UINT_MAX;
+            for (unsigned int i = 0; i < n; ++i) {
+                if (curItems[i] && pallets[i].id < curMinID) {
+                    curMinID = pallets[i].id;
+                }
+            }
+
+            if (curValue > maxValue ||
+                curCount < minItems ||
+                (curCount == minItems && curMinID < minPalletID)) {
+
                 maxValue = curValue;
                 minItems = curCount;
+                minPalletID = curMinID;
                 usedItems = curItems;
             }
-            return;
         }
+        return;
+    }
 
-        if (weights[curIndex] <= remainingWeight) {
-            curItems[curIndex] = true;
-            knapsackBTRec(curIndex + 1, remainingWeight - weights[curIndex], curValue + values[curIndex], curCount + 1);
-            curItems[curIndex] = false;
-        }
+    if (weights[curIndex] <= remainingWeight) {
+        curItems[curIndex] = true;
+        knapsackBTRec(curIndex + 1, remainingWeight - weights[curIndex], curValue + values[curIndex], curCount + 1);
+        curItems[curIndex] = false;
+    }
 
-        knapsackBTRec(curIndex + 1, remainingWeight, curValue, curCount);
-    };
+    knapsackBTRec(curIndex + 1, remainingWeight, curValue, curCount);
+};
+
 
     knapsackBTRec(0, truck.capacity, 0, 0);
 
@@ -138,15 +178,16 @@ Solution runBruteForceBacktracking(const Truck& truck, const std::vector<Pallet>
 
 Solution runDynamicProgramming(const Truck& truck, const std::vector<Pallet>& pallets) {
     const unsigned int n = pallets.size();
-    std::vector<unsigned int> values(n), weights(n);
+    std::vector<unsigned int> values(n), weights(n), palletIDs(n);
     std::vector<bool> usedItems(n, false);
 
     for (unsigned int i = 0; i < n; ++i) {
         values[i] = pallets[i].profit;
         weights[i] = pallets[i].weight;
+        palletIDs[i] = pallets[i].id;  // <-- add this
     }
 
-    unsigned int maxProfit = knapsackDP(values, weights, n, truck.capacity, usedItems);
+    unsigned int maxProfit = knapsackDP(values, weights, palletIDs, n, truck.capacity, usedItems);
 
     Solution sol;
     sol.totalProfit = maxProfit;
@@ -160,54 +201,74 @@ Solution runDynamicProgramming(const Truck& truck, const std::vector<Pallet>& pa
 }
 
 
-unsigned int knapsackDP(const std::vector<unsigned int>& values, const std::vector<unsigned int>& weights,
-                        unsigned int n, unsigned int maxWeight, std::vector<bool>& usedItems) {
-    // dp[i][k] = pair<maxProfit, minPalletsCount>
-    std::vector<std::vector<std::pair<unsigned int, unsigned int>>> dp(n, std::vector<std::pair<unsigned int, unsigned int>>(maxWeight + 1, {0, 0}));
+
+unsigned int knapsackDP(const std::vector<unsigned int>& values,
+                       const std::vector<unsigned int>& weights,
+                       const std::vector<unsigned int>& palletIDs,
+                       unsigned int n, unsigned int maxWeight,
+                       std::vector<bool>& usedItems) {
+
+    // Separate DP tables
+    std::vector<std::vector<unsigned int>> dpProfit(n, std::vector<unsigned int>(maxWeight + 1, 0));
+    std::vector<std::vector<unsigned int>> dpCount(n, std::vector<unsigned int>(maxWeight + 1, 0));
+    std::vector<std::vector<unsigned int>> dpMinID(n, std::vector<unsigned int>(maxWeight + 1, UINT_MAX));
 
     // Initialize for i = 0
     for (unsigned int k = 0; k <= maxWeight; ++k) {
-        if (k >= weights[0]) dp[0][k] = {values[0], 1};
-        else dp[0][k] = {0, 0};
+        if (k >= weights[0]) {
+            dpProfit[0][k] = values[0];
+            dpCount[0][k] = 1;
+            dpMinID[0][k] = palletIDs[0];
+        }
     }
 
     // Fill DP table
     for (unsigned int i = 1; i < n; ++i) {
         for (unsigned int k = 0; k <= maxWeight; ++k) {
             // Option 1: don't take item i
-            auto option1 = dp[i - 1][k];
+            unsigned int profit1 = dpProfit[i - 1][k];
+            unsigned int count1 = dpCount[i - 1][k];
+            unsigned int minID1 = dpMinID[i - 1][k];
 
             // Option 2: take item i (if fits)
-            std::pair<unsigned int, unsigned int> option2 = {0, 0};
+            unsigned int profit2 = 0, count2 = 0;
+            unsigned int minID2 = UINT_MAX;
             if (k >= weights[i]) {
-                auto prev = dp[i - 1][k - weights[i]];
-                option2.first = prev.first + values[i];
-                option2.second = prev.second + 1;
+                profit2 = dpProfit[i - 1][k - weights[i]] + values[i];
+                count2 = dpCount[i - 1][k - weights[i]] + 1;
+                minID2 = std::min(dpMinID[i - 1][k - weights[i]], palletIDs[i]);
             }
 
-            // Choose better option
-            if (option2.first > option1.first ||
-               (option2.first == option1.first && option2.second < option1.second)) {
-                dp[i][k] = option2;
+            // Choose better option with tie-breaks
+            if (profit2 > profit1 ||
+               (profit2 == profit1 && count2 < count1) ||
+               (profit2 == profit1 && count2 == count1 && minID2 < minID1)) {
+                dpProfit[i][k] = profit2;
+                dpCount[i][k] = count2;
+                dpMinID[i][k] = minID2;
             } else {
-                dp[i][k] = option1;
+                dpProfit[i][k] = profit1;
+                dpCount[i][k] = count1;
+                dpMinID[i][k] = minID1;
             }
         }
     }
 
-    // Backtracking to find used items
+    // Backtracking
     usedItems.assign(n, false);
     unsigned int remainingWeight = maxWeight;
     for (int i = n - 1; i > 0; --i) {
-        if (dp[i][remainingWeight] != dp[i - 1][remainingWeight]) {
+        if (dpProfit[i][remainingWeight] != dpProfit[i - 1][remainingWeight] ||
+            dpCount[i][remainingWeight] != dpCount[i - 1][remainingWeight] ||
+            dpMinID[i][remainingWeight] != dpMinID[i - 1][remainingWeight]) {
             usedItems[i] = true;
             remainingWeight -= weights[i];
         }
     }
-    if (remainingWeight >= weights[0] && dp[0][remainingWeight].first != 0)
+    if (remainingWeight >= weights[0] && dpProfit[0][remainingWeight] != 0)
         usedItems[0] = true;
 
-    return dp[n - 1][maxWeight].first;
+    return dpProfit[n - 1][maxWeight];
 }
 
 
