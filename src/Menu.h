@@ -7,13 +7,17 @@ class Menu {
 private:
     int algorithmChoice = -1;
     std::string datasetId;
+	std::string currentDatasetName;
     Truck truck;
     std::vector<Pallet> pallets;
     Solution result;
 
     bool loadDataset();
     void selectAlgorithm();
-    void runAlgorithm();
+	void runAlgorithm();
+    void runAlgorithmDirect();
+	void runAlgorithmWithEvaluation();
+
 
 public:
     void displayMainMenu();

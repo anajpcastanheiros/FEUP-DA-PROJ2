@@ -7,6 +7,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/App.dir/src/Data.cpp.o.d"
   "CMakeFiles/App.dir/src/Menu.cpp.o"
   "CMakeFiles/App.dir/src/Menu.cpp.o.d"
+  "CMakeFiles/App.dir/src/PerformanceEvaluator.cpp.o"
+  "CMakeFiles/App.dir/src/PerformanceEvaluator.cpp.o.d"
   "CMakeFiles/App.dir/src/main.cpp.o"
   "CMakeFiles/App.dir/src/main.cpp.o.d"
 )

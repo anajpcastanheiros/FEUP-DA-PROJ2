@@ -1,5 +1,6 @@
 #include "Menu.h"
 #include "Algorithms.h"
+#include "PerformanceEvaluator.h"
 #include <iostream>
 #include <limits>
 
@@ -38,7 +39,6 @@ bool Menu::loadDataset() {
     std::string truckFilePath, palletsFilePath;
 
     if (choice == "1") {
-        std::string datasetId;
         std::cout << "Enter dataset ID (e.g., 01, 05, 10): ";
         std::getline(std::cin >> std::ws, datasetId);
 
@@ -50,6 +50,8 @@ bool Menu::loadDataset() {
 
         truckFilePath = basePath + "TruckAndPallets_" + datasetId + ".csv";
         palletsFilePath = basePath + "Pallets_" + datasetId + ".csv";
+
+		currentDatasetName = "Pallets_" + datasetId;
     } else if (choice == "2") {
         std::string customFolder;
         std::cout << "Enter custom folder inside data/: ";
@@ -64,6 +66,8 @@ bool Menu::loadDataset() {
 
         truckFilePath = basePath + truckFileName;
         palletsFilePath = basePath + palletsFileName;
+
+		currentDatasetName = palletsFileName;
     } else {
         std::cout << "Invalid choice.\n";
         return false;
@@ -122,42 +126,110 @@ void Menu::selectAlgorithm() {
 }
 
 void Menu::runAlgorithm() {
-    string x;
     if (algorithmChoice == -1) {
-        cout << "Please select an algorithm first.\n";
+        std::cout << "Please select an algorithm first.\n";
         return;
     }
     if (pallets.empty()) {
-        cout << "Please load a dataset first.\n";
+        std::cout << "Please load a dataset first.\n";
         return;
     }
 
-    switch (algorithmChoice) {
-        case 1:
-            int bruteForceOption;
-            cout << "\n==== Classic Brute-Force or with BackTracking? ====\n";
-            cout << "1. Classic\n";
-            cout << "2. With BackTracking\n";
-            cout << "Select an option: ";
-            cin >> bruteForceOption;
-            if (bruteForceOption == 1) {result = runBruteForce(truck, pallets); break;}
-            result = runBruteForceBacktracking(truck, pallets); break;
+    char evalChoice;
+    std::cout << "Run with performance evaluation? (y/n): ";
+    std::cin >> evalChoice;
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // clear newline
 
-        case 2: result = runDynamicProgramming(truck, pallets); break;
-        case 3: result = runGreedy(truck, pallets); break;
-        case 4: result = runILP(truck, pallets); break;
-        default: cout << "Invalid algorithm.\n";
+    if (evalChoice == 'y' || evalChoice == 'Y') {
+        runAlgorithmWithEvaluation();
+    } else {
+        runAlgorithmDirect();
+    }
+}
+
+void Menu::runAlgorithmDirect() {
+    Solution result;
+
+    switch (algorithmChoice) {
+        case 1: {
+            int bruteForceOption;
+            std::cout << "\n==== Classic Brute-Force or with BackTracking? ====\n";
+            std::cout << "1. Classic\n2. With BackTracking\nSelect an option: ";
+            std::cin >> bruteForceOption;
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+            if (bruteForceOption == 1)
+                result = runBruteForce(truck, pallets);
+            else
+                result = runBruteForceBacktracking(truck, pallets);
+            break;
+        }
+        case 2:
+            result = runDynamicProgramming(truck, pallets);
+            break;
+        case 3:
+            result = runGreedy(truck, pallets);
+            break;
+        case 4:
+            result = runILP(truck, pallets);
+            break;
+        default:
+            std::cout << "Invalid algorithm.\n";
+            return;
     }
 
     if (!result.pallets.empty()) {
-        cout << "Total Profit: " << result.totalProfit << "\n";
-        cout << "Selected Pallets: ";
-        for (int pallet : result.pallets) cout << pallet << " ";
-        cout << "\n";
+        std::cout << "Total Profit: " << result.totalProfit << "\n";
+        std::cout << "Selected Pallets: ";
+        for (int pallet : result.pallets) std::cout << pallet << " ";
+        std::cout << "\n";
     } else {
-        cout << "No results to display.\n";
+        std::cout << "No results to display.\n";
     }
 
-    cout << "Press any key to continue: ";
-    cin >> x;
+    std::cout << "Press any key to continue: ";
+    std::cin.get();
+}
+
+
+void Menu::runAlgorithmWithEvaluation() {
+    PerformanceResult perfResult;
+
+    switch (algorithmChoice) {
+        case 1: {
+            int bfOption;
+            std::cout << "\nClassic (1) or Backtracking (2)? ";
+            std::cin >> bfOption;
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+            if (bfOption == 1)
+                perfResult = timeAndLogAlgorithm("BruteForce", currentDatasetName, runBruteForce, truck, pallets);
+            else
+                perfResult = timeAndLogAlgorithm("BruteForceBacktracking", currentDatasetName, runBruteForceBacktracking, truck, pallets);
+            break;
+        }
+        case 2:
+            perfResult = timeAndLogAlgorithm("DynamicProgramming", currentDatasetName, runDynamicProgramming, truck, pallets);
+            break;
+        case 3:
+            perfResult = timeAndLogAlgorithm("Greedy", currentDatasetName, runGreedy, truck, pallets);
+            break;
+        case 4:
+            perfResult = timeAndLogAlgorithm("ILP", currentDatasetName, runILP, truck, pallets);
+            break;
+        default:
+            std::cout << "Invalid algorithm.\n";
+            return;
+    }
+
+    if (perfResult.palletsCount > 0) {
+        std::cout << "Total Profit: " << perfResult.profit << "\n";
+        std::cout << "Number of Pallets: " << perfResult.palletsCount << "\n";
+        std::cout << "Execution Time (seconds): " << perfResult.executionTime << "\n";
+    } else {
+        std::cout << "No results to display.\n";
+    }
+
+    std::cout << "Press any key to continue...";
+    std::cin.get();
 }

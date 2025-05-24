@@ -201,6 +201,30 @@ src/Menu.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/App.dir/build.make CMakeFiles/App.dir/src/Menu.cpp.s
 .PHONY : src/Menu.cpp.s
 
+src/PerformanceEvaluator.o: src/PerformanceEvaluator.cpp.o
+.PHONY : src/PerformanceEvaluator.o
+
+# target to build an object file
+src/PerformanceEvaluator.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/App.dir/build.make CMakeFiles/App.dir/src/PerformanceEvaluator.cpp.o
+.PHONY : src/PerformanceEvaluator.cpp.o
+
+src/PerformanceEvaluator.i: src/PerformanceEvaluator.cpp.i
+.PHONY : src/PerformanceEvaluator.i
+
+# target to preprocess a source file
+src/PerformanceEvaluator.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/App.dir/build.make CMakeFiles/App.dir/src/PerformanceEvaluator.cpp.i
+.PHONY : src/PerformanceEvaluator.cpp.i
+
+src/PerformanceEvaluator.s: src/PerformanceEvaluator.cpp.s
+.PHONY : src/PerformanceEvaluator.s
+
+# target to generate assembly for a file
+src/PerformanceEvaluator.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/App.dir/build.make CMakeFiles/App.dir/src/PerformanceEvaluator.cpp.s
+.PHONY : src/PerformanceEvaluator.cpp.s
+
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
 
@@ -243,6 +267,9 @@ help:
 	@echo "... src/Menu.o"
 	@echo "... src/Menu.i"
 	@echo "... src/Menu.s"
+	@echo "... src/PerformanceEvaluator.o"
+	@echo "... src/PerformanceEvaluator.i"
+	@echo "... src/PerformanceEvaluator.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"

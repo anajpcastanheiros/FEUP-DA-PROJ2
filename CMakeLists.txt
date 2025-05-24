@@ -10,6 +10,7 @@ set(SOURCES
         src/Menu.cpp
         src/Data.cpp
         src/Algorithms.cpp
+        src/PerformanceEvaluator.cpp
 )
 
 add_executable(App ${SOURCES})
