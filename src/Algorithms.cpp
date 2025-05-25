@@ -354,12 +354,6 @@ unsigned int knapsackGreedy(const std::vector<unsigned int>& values,
         return i < j;  // smaller pallet ID last tie-break
     });
 
-	std::cout << "\nSorted pallets order by index (ID): ";
-	for (auto idx : P) {
-    	std::cout << (idx + 1) << " ";  // assuming pallet ID = idx + 1
-	}
-	std::cout << std::endl;
-
     usedItems.assign(n, false);
     std::vector<bool> currentUsed(n, false);
 

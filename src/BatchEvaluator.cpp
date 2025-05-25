@@ -24,24 +24,22 @@ using namespace std;
  * - r = repetitions per algorithm,
  * - f(n) = time complexity of the algorithm on n pallets.
  */
-void runBatchEvaluation(const vector<string>& datasetIds, int repetitions) {
-    for (const string& datasetId : datasetIds) {
-        string formattedId = (stoi(datasetId) < 10 ? "0" + datasetId : datasetId);
-        string basePath = (stoi(datasetId) >= 1 && stoi(datasetId) <= 4) ? "../data/datasets/" : "../data/datasets-extra/";
-        string truckFilePath = basePath + "TruckAndPallets_" + formattedId + ".csv";
-        string palletsFilePath = basePath + "Pallets_" + formattedId + ".csv";
 
+void runBatchEvaluation(const std::vector<std::pair<std::string, std::string>>& filePairs, int repetitions) {
+    for (const auto& [truckFilePath, palletsFilePath] : filePairs) {
         Truck truck;
-        vector<Pallet> pallets;
+        std::vector<Pallet> pallets;
 
         if (!parseDataset(truckFilePath, palletsFilePath, truck, pallets)) {
-            cerr << "Failed to load dataset " << datasetId << "\n";
+            std::cerr << "Failed to load: " << truckFilePath << " or " << palletsFilePath << "\n";
             continue;
         }
 
-        cout << "Evaluating Dataset " << datasetId << "...\n";
+        std::string datasetName = palletsFilePath.substr(palletsFilePath.find_last_of('/') + 1);
 
-        vector<pair<string, Solution (*)(const Truck&, const vector<Pallet>&)>> algorithms = {
+        std::cout << "Evaluating " << datasetName << "...\n";
+
+        std::vector<std::pair<std::string, Solution (*)(const Truck&, const std::vector<Pallet>&)>> algorithms = {
             {"BruteForce", runBruteForce},
             {"BruteForceBacktracking", runBruteForceBacktracking},
             {"DynamicProgramming", runDynamicProgramming},
@@ -51,17 +49,16 @@ void runBatchEvaluation(const vector<string>& datasetIds, int repetitions) {
         for (const auto& [name, func] : algorithms) {
             if ((name == "BruteForce" && pallets.size() > 20) ||
                 (name == "BruteForceBacktracking" && pallets.size() > 100)) {
-                cout << " - Skipping " << name << " for dataset with " << pallets.size() << " pallets (exceeds limit).\n";
+                std::cout << " - Skipping " << name << " (too large)\n";
                 continue;
-            }
+                }
 
             for (int i = 0; i < repetitions; ++i) {
-                cout << " - " << name << " (Run " << (i + 1) << ")\n";
-
-                PerformanceResult result = timeAndLogAlgorithm(name, "Pallets_" + formattedId, func, truck, pallets);
-
-                cout << "    Time: " << result.executionTime << " s | Profit: " << result.profit << "\n";
+                PerformanceResult result = timeAndLogAlgorithm(name, datasetName, func, truck, pallets);
+                std::cout << " - " << name << " (Run " << (i + 1) << ") -> Time: "
+                          << result.executionTime << "s | Profit: " << result.profit << "\n";
             }
         }
     }
 }
+

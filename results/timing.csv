@@ -1017,4 +1017,6 @@ Greedy,Pallets_10,1.117e-05,1,1,2
 Greedy,Pallets_10,1.4028e-05,1,1,2
 Greedy,Pallets_10,1.1742e-05,1,1,2
 Greedy,Pallets_10,1.3465e-05,1,1,2
-Greedy,Pallets_10,1.2377e-05,1,1,2
+DynamicProgramming,Pallets_07,0.00123954,987,2,14
+Greedy,Pallets_06,0.00576649,2047,11,4094
+DynamicProgramming,data.csv,6.8029e-05,15,4,30
