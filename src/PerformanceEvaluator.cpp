@@ -1,4 +1,4 @@
-//
+
 // Created by anacastanheiros on 5/24/25.
 //
 #include <chrono>
@@ -6,7 +6,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include "Algorithms.h" // your algo functions
+#include "Algorithms.h"
 
 struct PerformanceResult {
     std::string algorithmName;
@@ -36,7 +36,7 @@ PerformanceResult timeAndLogAlgorithm(
     result.profit = sol.totalProfit;
     result.palletsCount = sol.pallets.size();
 
-    // Append to CSV
+    // Write to timing log
     std::ofstream file("../results/timing.csv", std::ios::app);
     if (file.is_open()) {
         file << algoName << ","
@@ -48,6 +48,17 @@ PerformanceResult timeAndLogAlgorithm(
     } else {
         std::cerr << "Error: could not open results/timing.csv for writing.\n";
     }
+
+    // Write to main results.csv (used by Python scripts)
+    std::ofstream out("results.csv", std::ios::app); // append mode
+    if (out.tellp() == 0) { // file is empty, write header
+        out << "Algorithm,Pallets,Capacity,Profit,Time(ms)\n";
+    }
+    out << algoName << "," 
+        << pallets.size() << "," 
+        << truck.capacity << "," 
+        << sol.totalProfit << "," 
+        << (duration * 1000) << "\n";
 
     return result;
 }
