@@ -1,0 +1,60 @@
+\doxysection{src/\+Performance\+Evaluator.cpp File Reference}
+\hypertarget{PerformanceEvaluator_8cpp}{}\label{PerformanceEvaluator_8cpp}\index{src/PerformanceEvaluator.cpp@{src/PerformanceEvaluator.cpp}}
+{\ttfamily \#include $<$chrono$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include "{}Algorithms.\+h"{}}\newline
+Include dependency graph for Performance\+Evaluator.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{PerformanceEvaluator_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structPerformanceResult}{Performance\+Result}}
+\begin{DoxyCompactList}\small\item\em Holds the performance results of an algorithm run. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structPerformanceResult}{Performance\+Result}} \mbox{\hyperlink{PerformanceEvaluator_8cpp_a0aa5c8874a160c8ef636ba8c9bee0184}{time\+And\+Log\+Algorithm}} (const std\+::string \&algo\+Name, const std\+::string \&dataset\+Name, \mbox{\hyperlink{structSolution}{Solution}}(\texorpdfstring{$\ast$}{*}algo\+Func)(const \mbox{\hyperlink{structTruck}{Truck}} \&, const std\+::vector$<$ \mbox{\hyperlink{structPallet}{Pallet}} $>$ \&), const \mbox{\hyperlink{structTruck}{Truck}} \&truck, const std\+::vector$<$ \mbox{\hyperlink{structPallet}{Pallet}} $>$ \&pallets)
+\begin{DoxyCompactList}\small\item\em Executes a pallet-\/packing algorithm, times it, and logs the result. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{PerformanceEvaluator_8cpp_a0aa5c8874a160c8ef636ba8c9bee0184}\label{PerformanceEvaluator_8cpp_a0aa5c8874a160c8ef636ba8c9bee0184} 
+\index{PerformanceEvaluator.cpp@{PerformanceEvaluator.cpp}!timeAndLogAlgorithm@{timeAndLogAlgorithm}}
+\index{timeAndLogAlgorithm@{timeAndLogAlgorithm}!PerformanceEvaluator.cpp@{PerformanceEvaluator.cpp}}
+\doxysubsubsection{\texorpdfstring{timeAndLogAlgorithm()}{timeAndLogAlgorithm()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPerformanceResult}{Performance\+Result}} time\+And\+Log\+Algorithm (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{algo\+Name,  }\item[{const std\+::string \&}]{dataset\+Name,  }\item[{\mbox{\hyperlink{structSolution}{Solution}}(\texorpdfstring{$\ast$}{*})(const \mbox{\hyperlink{structTruck}{Truck}} \&, const std\+::vector$<$ \mbox{\hyperlink{structPallet}{Pallet}} $>$ \&)}]{algo\+Func,  }\item[{const \mbox{\hyperlink{structTruck}{Truck}} \&}]{truck,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structPallet}{Pallet}} $>$ \&}]{pallets }\end{DoxyParamCaption})}
+
+
+
+Executes a pallet-\/packing algorithm, times it, and logs the result. 
+
+Executes an algorithm, times it, and logs the result to a CSV file.
+
+Measures how long the provided algorithm takes to run on a given dataset, collects the resulting profit and number of selected pallets, and appends the result to a CSV file for analysis.
+
+
+\begin{DoxyParams}{Parameters}
+{\em algo\+Name} & Descriptive name of the algorithm. \\
+\hline
+{\em dataset\+Name} & Name of the dataset used. \\
+\hline
+{\em algo\+Func} & Function pointer to the algorithm implementation. \\
+\hline
+{\em truck} & The truck with capacity constraints. \\
+\hline
+{\em pallets} & List of available pallets. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Struct with execution time, profit, and pallet count.
+\end{DoxyReturn}
+@complexity O(f(n)), where f(n) is the time complexity of the selected algorithm. 

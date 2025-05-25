@@ -6,6 +6,14 @@
 
 using namespace std;
 
+/**
+ * @brief Displays the main menu and handles user input for selecting options.
+ *
+ * Loops until the user chooses to exit. Offers options to load dataset,
+ * select an algorithm, and run the algorithm.
+ *
+ * @complexity O(1) per user input; total depends on interaction loop.
+ */
 void Menu::displayMainMenu() {
     int option;
 
@@ -28,6 +36,16 @@ void Menu::displayMainMenu() {
     }
 }
 
+/**
+ * @brief Loads a dataset based on user input.
+ *
+ * Allows the user to choose between a predefined dataset or provide custom paths.
+ * Parses the corresponding truck and pallet data.
+ *
+ * @return True if loading was successful, false otherwise.
+ *
+ * @complexity O(n), where n is the number of pallets loaded.
+ */
 bool Menu::loadDataset() {
     std::string choice;
     std::cout << "\n====Select dataset option====\n";
@@ -56,7 +74,7 @@ bool Menu::loadDataset() {
         std::string customFolder;
         std::cout << "Enter custom folder inside data/: ";
         std::getline(std::cin >> std::ws, customFolder);
-        std::string basePath = "data/" + customFolder + "/";
+        std::string basePath = "../data/" + customFolder + "/";
 
         std::string truckFileName, palletsFileName;
         std::cout << "Enter truck file name (e.g., Truck.csv): ";
@@ -66,6 +84,9 @@ bool Menu::loadDataset() {
 
         truckFilePath = basePath + truckFileName;
         palletsFilePath = basePath + palletsFileName;
+
+		std::cout << "Truck file path: " << truckFilePath << std::endl;
+		std::cout << "Pallets file path: " << palletsFilePath << std::endl;
 
 		currentDatasetName = palletsFileName;
     } else {
@@ -82,8 +103,13 @@ bool Menu::loadDataset() {
     return success;
 }
 
-
-
+/**
+ * @brief Prompts the user to choose which algorithm to use.
+ *
+ * Stores the selection internally for later use.
+ *
+ * @complexity O(1)
+ */
 void Menu::selectAlgorithm() {
     cout << "\n==== Choose Algorithm ====\n";
     cout << "1. Exhaustive (Brute-Force)\n";
@@ -125,6 +151,18 @@ void Menu::selectAlgorithm() {
 
 }
 
+/**
+ * @brief Runs the previously selected algorithm.
+ *
+ * If performance evaluation is enabled, it runs with evaluation.
+ * Otherwise, it runs the algorithm directly.
+ *
+ * @complexity Depends on the chosen algorithm:
+ * - Brute-force: O(2^n)
+ * - Dynamic Programming: O(n * W)
+ * - Greedy: O(n log n)
+ * - ILP: Exponential
+ */
 void Menu::runAlgorithm() {
     if (algorithmChoice == -1) {
         std::cout << "Please select an algorithm first.\n";
@@ -147,6 +185,13 @@ void Menu::runAlgorithm() {
     }
 }
 
+/**
+ * @brief Executes the selected algorithm and prints the result.
+ *
+ * Designed for simple runs without benchmarking or evaluation.
+ *
+ * @complexity Same as `runAlgorithm()`, based on algorithm chosen.
+ */
 void Menu::runAlgorithmDirect() {
     Solution result;
 
@@ -191,7 +236,13 @@ void Menu::runAlgorithmDirect() {
     std::cin.get();
 }
 
-
+/**
+ * @brief Executes the selected algorithm and evaluates its performance.
+ *
+ * Calls PerformanceEvaluator to benchmark execution time and solution quality.
+ *
+ * @complexity Same as `runAlgorithm()`, plus O(1) evaluation overhead.
+ */
 void Menu::runAlgorithmWithEvaluation() {
     PerformanceResult perfResult;
 

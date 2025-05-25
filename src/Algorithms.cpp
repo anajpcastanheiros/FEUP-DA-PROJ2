@@ -7,6 +7,18 @@
 #include <functional>
 #include <climits>
 
+/**
+ * @brief Solves the knapsack problem using brute-force.
+ *
+ * Explores every possible subset of pallets to find the one with the maximum profit
+ * without exceeding the truck's weight capacity.
+ *
+ * @param truck The truck with a maximum weight capacity.
+ * @param pallets The list of pallets with profit and weight.
+ * @return The optimal solution with maximum profit.
+ *
+ * @complexity O(2^n), where n is the number of pallets.
+ */
 Solution runBruteForce(const Truck& truck, const std::vector<Pallet>& pallets) {
     std::cout << "\n Running Brute-Force algorithm...\n";
 
@@ -105,6 +117,18 @@ if (!foundSol ||
     return sol;
 }
 
+/**
+ * @brief Solves the knapsack problem using brute-force with backtracking.
+ *
+ * Similar to brute-force but avoids exploring branches that exceed capacity,
+ * improving performance by pruning invalid paths.
+ *
+ * @param truck The truck with a maximum weight capacity.
+ * @param pallets The list of pallets.
+ * @return The optimal solution found via backtracking.
+ *
+ * @complexity O(2^n) in the worst case, but typically faster due to pruning.
+ */
 Solution runBruteForceBacktracking(const Truck& truck, const std::vector<Pallet>& pallets) {
     std::cout << "\nRunning Brute-Force with Backtracking...\n";
 
@@ -175,7 +199,18 @@ knapsackBTRec = [&](unsigned int curIndex, unsigned int remainingWeight, unsigne
     return sol;
 }
 
-
+/**
+ * @brief Solves the knapsack problem using dynamic programming.
+ *
+ * Builds a DP table to compute the maximum profit for each subproblem,
+ * using optimal substructure and overlapping subproblems.
+ *
+ * @param truck The truck with a capacity limit.
+ * @param pallets The list of pallets.
+ * @return The optimal solution based on DP.
+ *
+ * @complexity O(n * W), where n is the number of pallets and W is the truck's capacity.
+ */
 Solution runDynamicProgramming(const Truck& truck, const std::vector<Pallet>& pallets) {
     const unsigned int n = pallets.size();
     std::vector<unsigned int> values(n), weights(n), palletIDs(n);
@@ -201,7 +236,22 @@ Solution runDynamicProgramming(const Truck& truck, const std::vector<Pallet>& pa
 }
 
 
-
+/**
+ * @brief Solves the 0/1 knapsack problem using dynamic programming.
+ *
+ * Constructs a DP table to compute the maximum profit for each subproblem
+ * defined by item count and remaining capacity. Also tracks the selected items.
+ *
+ * @param values Profit values of each pallet.
+ * @param weights Weights of each pallet.
+ * @param palletIDs Unique IDs of the pallets (used to track selections).
+ * @param n Number of pallets.
+ * @param maxWeight Maximum allowed weight (truck capacity).
+ * @param usedItems Output vector marking selected items (true if chosen).
+ * @return Maximum profit achievable under the weight constraint.
+ *
+ * @complexity O(n * W), where n is the number of pallets and W is the max weight.
+ */
 unsigned int knapsackDP(const std::vector<unsigned int>& values,
                        const std::vector<unsigned int>& weights,
                        const std::vector<unsigned int>& palletIDs,
@@ -272,61 +322,21 @@ unsigned int knapsackDP(const std::vector<unsigned int>& values,
 }
 
 
-/*
-Solution runGreedy(const Truck& truck, const std::vector<Pallet>& pallets) {
-    const unsigned int n = pallets.size();
-    std::vector<unsigned int> values(n), weights(n);
-    std::vector<bool> usedItems(n, false);
-
-    for (unsigned int i = 0; i < n; ++i) {
-        values[i] = pallets[i].profit;
-        weights[i] = pallets[i].weight;
-    }
-
-    unsigned int profit = knapsackGreedy(values, weights, n, truck.capacity, usedItems);
-
-    Solution sol;
-    sol.totalProfit = profit;
-    for (unsigned int i = 0; i < n; ++i) {
-        if (usedItems[i]) sol.pallets.push_back(pallets[i].id);
-    }
-
-    return sol;
-}
-
-
-unsigned int knapsackGreedy(const std::vector<unsigned int>& values,
-                            const std::vector<unsigned int>& weights,
-                            unsigned int n, unsigned int maxWeight,
-                            std::vector<bool>& usedItems) {
-    std::vector<unsigned int> P(n);
-    for (unsigned int i = 0; i < n; ++i) P[i] = i;
-
-    std::sort(P.begin(), P.end(), [&](unsigned int i, unsigned int j) {
-        double r1 = static_cast<double>(values[i]) / weights[i];
-        double r2 = static_cast<double>(values[j]) / weights[j];
-        if (r1 == r2) {
-            return weights[i] < weights[j];  // tie-breaker: prefer lighter pallet
-        }
-        return r1 > r2;
-    });
-
-    usedItems.assign(n, false);
-    unsigned int totalWeight = 0, totalProfit = 0;
-
-    for (unsigned int i = 0; i < n; ++i) {
-        unsigned int idx = P[i];
-        if (totalWeight + weights[idx] <= maxWeight) {
-            usedItems[idx] = true;
-            totalWeight += weights[idx];
-            totalProfit += values[idx];
-        }
-    }
-
-    return totalProfit;
-}
-*/
-
+/**
+ * @brief Approximates the knapsack solution using a greedy heuristic.
+ *
+ * Selects items in descending order of value-to-weight ratio until the weight
+ * limit is reached. This may not yield the optimal solution.
+ *
+ * @param values Profit values of the items.
+ * @param weights Corresponding weights of the items.
+ * @param n Number of items.
+ * @param maxWeight Capacity of the knapsack.
+ * @param usedItems Output vector marking which items were selected.
+ * @return Total profit from the selected items.
+ *
+ * @complexity O(n log n), due to sorting by value-to-weight ratio.
+ */
 unsigned int knapsackGreedy(const std::vector<unsigned int>& values,
                             const std::vector<unsigned int>& weights,
                             unsigned int n, unsigned int maxWeight,
@@ -406,6 +416,18 @@ unsigned int knapsackGreedy(const std::vector<unsigned int>& values,
     return maxProfit;
 }
 
+/**
+ * @brief Solves the knapsack problem approximately using a greedy algorithm.
+ *
+ * Selects items in descending order of value-to-weight ratio until the truck is full.
+ * This does not guarantee an optimal solution, but it's fast.
+ *
+ * @param truck The truck with a weight limit.
+ * @param pallets The list of pallets.
+ * @return An approximate solution.
+ *
+ * @complexity O(n log n), due to sorting by value-to-weight ratio.
+ */
 Solution runGreedy(const Truck& truck, const std::vector<Pallet>& pallets) {
     const unsigned int n = pallets.size();
     std::vector<unsigned int> values(n), weights(n);

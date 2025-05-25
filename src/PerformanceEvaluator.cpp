@@ -16,6 +16,22 @@ struct PerformanceResult {
     size_t palletsCount;
 };
 
+/**
+ * @brief Executes a pallet-packing algorithm, times it, and logs the result.
+ *
+ * Measures how long the provided algorithm takes to run on a given dataset,
+ * collects the resulting profit and number of selected pallets,
+ * and appends the result to a CSV file for analysis.
+ *
+ * @param algoName Descriptive name of the algorithm.
+ * @param datasetName Name of the dataset used.
+ * @param algoFunc Function pointer to the algorithm implementation.
+ * @param truck The truck with capacity constraints.
+ * @param pallets List of available pallets.
+ * @return Struct with execution time, profit, and pallet count.
+ *
+ * @complexity O(f(n)), where f(n) is the time complexity of the selected algorithm.
+ */
 PerformanceResult timeAndLogAlgorithm(
     const std::string& algoName,
     const std::string& datasetName,
