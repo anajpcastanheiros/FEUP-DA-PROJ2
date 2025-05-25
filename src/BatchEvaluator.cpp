@@ -9,6 +9,21 @@
 
 using namespace std;
 
+/**
+ * @brief Runs multiple algorithm evaluations across a batch of datasets.
+ *
+ * For each dataset, this function loads the data, applies several algorithms,
+ * measures their performance, and logs the results. Algorithms like brute-force
+ * are skipped automatically for large datasets to avoid excessive runtimes.
+ *
+ * @param datasetIds Vector of dataset IDs (as strings) to evaluate.
+ * @param repetitions Number of repetitions for each algorithm to improve timing reliability.
+ *
+ * @complexity O(m * r * f(n)), where:
+ * - m = number of datasets,
+ * - r = repetitions per algorithm,
+ * - f(n) = time complexity of the algorithm on n pallets.
+ */
 void runBatchEvaluation(const vector<string>& datasetIds, int repetitions) {
     for (const string& datasetId : datasetIds) {
         string formattedId = (stoi(datasetId) < 10 ? "0" + datasetId : datasetId);

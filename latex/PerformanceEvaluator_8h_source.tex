@@ -1,0 +1,30 @@
+\doxysection{Performance\+Evaluator.\+h}
+\hypertarget{PerformanceEvaluator_8h_source}{}\label{PerformanceEvaluator_8h_source}\index{src/PerformanceEvaluator.h@{src/PerformanceEvaluator.h}}
+\mbox{\hyperlink{PerformanceEvaluator_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ PerformanceEvaluator.h}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#ifndef\ PERFORMANCEEVALUATOR\_H}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#define\ PERFORMANCEEVALUATOR\_H}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Algorithms_8h}{Algorithms.h}}"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structPerformanceResult}{PerformanceResult}}\ \{}
+\DoxyCodeLine{00013\ \ \ \ \ std::string\ \mbox{\hyperlink{structPerformanceResult_a4ffa3038af1a990821f7a5e73383ee27}{algorithmName}};}
+\DoxyCodeLine{00014\ \ \ \ \ std::string\ \mbox{\hyperlink{structPerformanceResult_a165216a6dbf3416b3d067ebd3a18a373}{datasetName}};}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structPerformanceResult_a4fcc2af7082a9d51b55593c2fc501136}{executionTime}};\ \ \ \ \ \ \ \textcolor{comment}{//\ seconds}}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structPerformanceResult_a05c257f25254b08b44355eddbf0da24c}{profit}};\ \ \textcolor{comment}{//\ solution\ value}}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structPerformanceResult_a510f33b93b9b70419665f99eb4e41d57}{palletsCount}};\ \ \ \ \ \ \ \ \textcolor{comment}{//\ solution\ size}}
+\DoxyCodeLine{00018\ \};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00035\ \mbox{\hyperlink{structPerformanceResult}{PerformanceResult}}\ \mbox{\hyperlink{PerformanceEvaluator_8h_a0aa5c8874a160c8ef636ba8c9bee0184}{timeAndLogAlgorithm}}(}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ algoName,}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ datasetName,}
+\DoxyCodeLine{00038\ \ \ \ \ \mbox{\hyperlink{structSolution}{Solution}}\ (*algoFunc)(\textcolor{keyword}{const}\ \mbox{\hyperlink{structTruck}{Truck}}\&,\ \textcolor{keyword}{const}\ std::vector<Pallet>\&),}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structTruck}{Truck}}\&\ truck,}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keyword}{const}\ std::vector<Pallet>\&\ pallets);}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ PERFORMANCEEVALUATOR\_H}}
+
+\end{DoxyCode}

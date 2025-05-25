@@ -1,0 +1,34 @@
+\doxysection{Data.\+h}
+\hypertarget{Data_8h_source}{}\label{Data_8h_source}\index{src/Data.h@{src/Data.h}}
+\mbox{\hyperlink{Data_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Created\ by\ xaninhozzz\ on\ 5/22/25.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ DATA\_H}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ DATA\_H}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structPallet}{Pallet}}\ \{}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structPallet_a9e5a10be32ec564eeb8c62f057394cb0}{id}};}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structPallet_a216a90fe257bc40e1f5412dc9627b322}{weight}};}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structPallet_a73f875ee2c33b680d2d4ed218636a9fc}{profit}};}
+\DoxyCodeLine{00018\ \};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structTruck}{Truck}}\ \{}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structTruck_ae09ccf7b688084717356d8b61b563596}{capacity}};}
+\DoxyCodeLine{00025\ \};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structSolution}{Solution}}\ \{}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structSolution_a37d78214b9d5254bc5e2843d21f7e8b2}{totalProfit}}\ =\ 0;}
+\DoxyCodeLine{00032\ \ \ \ \ std::vector<int>\ \mbox{\hyperlink{structSolution_abc6f19d5b8c9c454a30d11c1d0e36a73}{pallets}};\ \textcolor{comment}{//\ IDs\ of\ selected\ pallets}}
+\DoxyCodeLine{00033\ \};}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00049\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{Data_8h_ae3df9de052d1456cde5e6e49535248de}{parseDataset}}(\textcolor{keyword}{const}\ std::string\&\ truckFilePath,\ \textcolor{keyword}{const}\ std::string\&\ palletsFilePath,\ \mbox{\hyperlink{structTruck}{Truck}}\&\ truck,\ std::vector<Pallet>\&\ pallets);}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//DATA\_H}}
+
+\end{DoxyCode}

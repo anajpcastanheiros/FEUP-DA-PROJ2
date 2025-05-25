@@ -1,0 +1,53 @@
+\doxysection{src/\+Batch\+Evaluator.h File Reference}
+\hypertarget{BatchEvaluator_8h}{}\label{BatchEvaluator_8h}\index{src/BatchEvaluator.h@{src/BatchEvaluator.h}}
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+Include dependency graph for Batch\+Evaluator.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=196pt]{BatchEvaluator_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=306pt]{BatchEvaluator_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{BatchEvaluator_8h_af57a05062fa1b001425c21bcc4883da7}{run\+Batch\+Evaluation}} (const std\+::vector$<$ std\+::string $>$ \&dataset\+Ids, int repetitions)
+\begin{DoxyCompactList}\small\item\em Runs performance evaluation of all algorithms over multiple datasets. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{BatchEvaluator_8h_af57a05062fa1b001425c21bcc4883da7}\label{BatchEvaluator_8h_af57a05062fa1b001425c21bcc4883da7} 
+\index{BatchEvaluator.h@{BatchEvaluator.h}!runBatchEvaluation@{runBatchEvaluation}}
+\index{runBatchEvaluation@{runBatchEvaluation}!BatchEvaluator.h@{BatchEvaluator.h}}
+\doxysubsubsection{\texorpdfstring{runBatchEvaluation()}{runBatchEvaluation()}}
+{\footnotesize\ttfamily void run\+Batch\+Evaluation (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ std\+::string $>$ \&}]{dataset\+Ids,  }\item[{int}]{repetitions }\end{DoxyParamCaption})}
+
+
+
+Runs performance evaluation of all algorithms over multiple datasets. 
+
+Loads each dataset, executes each algorithm multiple times, and logs the results. Automatically skips inefficient algorithms when the dataset is too large.
+
+
+\begin{DoxyParams}{Parameters}
+{\em dataset\+Ids} & List of dataset identifiers to evaluate. \\
+\hline
+{\em repetitions} & Number of times to repeat each algorithm per dataset.\\
+\hline
+\end{DoxyParams}
+@complexity O(m \texorpdfstring{$\ast$}{*} r \texorpdfstring{$\ast$}{*} f(n)), where\+:
+\begin{DoxyItemize}
+\item m = number of datasets,
+\item r = repetitions,
+\item f(n) = cost of the algorithm (varies by algorithm and dataset size). 
+\end{DoxyItemize}

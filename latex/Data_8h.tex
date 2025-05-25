@@ -1,0 +1,84 @@
+\doxysection{src/\+Data.h File Reference}
+\hypertarget{Data_8h}{}\label{Data_8h}\index{src/Data.h@{src/Data.h}}
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+Include dependency graph for Data.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=190pt]{Data_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Data_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structPallet}{Pallet}}
+\begin{DoxyCompactList}\small\item\em Represents a pallet with ID, weight, and profit. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structTruck}{Truck}}
+\begin{DoxyCompactList}\small\item\em Represents the truck and its maximum capacity. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structSolution}{Solution}}
+\begin{DoxyCompactList}\small\item\em Represents a solution to the pallet selection problem. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{Data_8h_ae3df9de052d1456cde5e6e49535248de}{parse\+Dataset}} (const std\+::string \&truck\+File\+Path, const std\+::string \&pallets\+File\+Path, \mbox{\hyperlink{structTruck}{Truck}} \&truck, std\+::vector$<$ \mbox{\hyperlink{structPallet}{Pallet}} $>$ \&pallets)
+\begin{DoxyCompactList}\small\item\em Loads truck and pallet data from CSV files. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{Data_8h_ae3df9de052d1456cde5e6e49535248de}\label{Data_8h_ae3df9de052d1456cde5e6e49535248de} 
+\index{Data.h@{Data.h}!parseDataset@{parseDataset}}
+\index{parseDataset@{parseDataset}!Data.h@{Data.h}}
+\doxysubsubsection{\texorpdfstring{parseDataset()}{parseDataset()}}
+{\footnotesize\ttfamily bool parse\+Dataset (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{truck\+File\+Path,  }\item[{const std\+::string \&}]{pallets\+File\+Path,  }\item[{\mbox{\hyperlink{structTruck}{Truck}} \&}]{truck,  }\item[{std\+::vector$<$ \mbox{\hyperlink{structPallet}{Pallet}} $>$ \&}]{pallets }\end{DoxyParamCaption})}
+
+
+
+Loads truck and pallet data from CSV files. 
+
+Parses truck capacity and pallet information from two CSV files and fills the corresponding data structures.
+
+
+\begin{DoxyParams}{Parameters}
+{\em truck\+File\+Path} & Path to the truck CSV file. \\
+\hline
+{\em pallets\+File\+Path} & Path to the pallets CSV file. \\
+\hline
+{\em truck} & Reference to a \doxylink{structTruck}{Truck} object to populate. \\
+\hline
+{\em pallets} & Reference to a vector of Pallets to populate. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if both files were successfully parsed; false otherwise.
+\end{DoxyReturn}
+@complexity O(n), where n is the number of pallets in the file.
+
+Loads truck and pallet data from CSV files.
+
+Opens the specified files, extracts the truck\textquotesingle{}s capacity from the truck file, and reads all pallet entries (ID, weight, profit) from the pallet file.
+
+
+\begin{DoxyParams}{Parameters}
+{\em truck\+File\+Path} & Path to the CSV file containing truck capacity (expects one row after header). \\
+\hline
+{\em pallets\+File\+Path} & Path to the CSV file containing pallet info. \\
+\hline
+{\em truck} & Output reference to the \doxylink{structTruck}{Truck} structure. \\
+\hline
+{\em pallets} & Output reference to a vector of \doxylink{structPallet}{Pallet} structs. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if parsing succeeded, false if files could not be opened.
+\end{DoxyReturn}
+@complexity O(n), where n is the number of pallet entries. 

@@ -1,0 +1,50 @@
+\doxysection{src/\+Batch\+Evaluator.cpp File Reference}
+\hypertarget{BatchEvaluator_8cpp}{}\label{BatchEvaluator_8cpp}\index{src/BatchEvaluator.cpp@{src/BatchEvaluator.cpp}}
+{\ttfamily \#include "{}Batch\+Evaluator.\+h"{}}\newline
+{\ttfamily \#include "{}Algorithms.\+h"{}}\newline
+{\ttfamily \#include "{}Performance\+Evaluator.\+h"{}}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$functional$>$}\newline
+Include dependency graph for Batch\+Evaluator.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{BatchEvaluator_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{BatchEvaluator_8cpp_a364af8f0eb84c165806cc19d31d26510}{run\+Batch\+Evaluation}} (const vector$<$ string $>$ \&dataset\+Ids, int repetitions)
+\begin{DoxyCompactList}\small\item\em Runs multiple algorithm evaluations across a batch of datasets. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{BatchEvaluator_8cpp_a364af8f0eb84c165806cc19d31d26510}\label{BatchEvaluator_8cpp_a364af8f0eb84c165806cc19d31d26510} 
+\index{BatchEvaluator.cpp@{BatchEvaluator.cpp}!runBatchEvaluation@{runBatchEvaluation}}
+\index{runBatchEvaluation@{runBatchEvaluation}!BatchEvaluator.cpp@{BatchEvaluator.cpp}}
+\doxysubsubsection{\texorpdfstring{runBatchEvaluation()}{runBatchEvaluation()}}
+{\footnotesize\ttfamily void run\+Batch\+Evaluation (\begin{DoxyParamCaption}\item[{const vector$<$ string $>$ \&}]{dataset\+Ids,  }\item[{int}]{repetitions }\end{DoxyParamCaption})}
+
+
+
+Runs multiple algorithm evaluations across a batch of datasets. 
+
+For each dataset, this function loads the data, applies several algorithms, measures their performance, and logs the results. Algorithms like brute-\/force are skipped automatically for large datasets to avoid excessive runtimes.
+
+
+\begin{DoxyParams}{Parameters}
+{\em dataset\+Ids} & Vector of dataset IDs (as strings) to evaluate. \\
+\hline
+{\em repetitions} & Number of repetitions for each algorithm to improve timing reliability.\\
+\hline
+\end{DoxyParams}
+@complexity O(m \texorpdfstring{$\ast$}{*} r \texorpdfstring{$\ast$}{*} f(n)), where\+:
+\begin{DoxyItemize}
+\item m = number of datasets,
+\item r = repetitions per algorithm,
+\item f(n) = time complexity of the algorithm on n pallets. 
+\end{DoxyItemize}

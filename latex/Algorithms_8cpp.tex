@@ -1,0 +1,196 @@
+\doxysection{src/\+Algorithms.cpp File Reference}
+\hypertarget{Algorithms_8cpp}{}\label{Algorithms_8cpp}\index{src/Algorithms.cpp@{src/Algorithms.cpp}}
+{\ttfamily \#include "{}Algorithms.\+h"{}}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$functional$>$}\newline
+{\ttfamily \#include $<$climits$>$}\newline
+Include dependency graph for Algorithms.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Algorithms_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structSolution}{Solution}} \mbox{\hyperlink{Algorithms_8cpp_aab5ada2d4c025478fda0006ab19e8041}{run\+Brute\+Force}} (const \mbox{\hyperlink{structTruck}{Truck}} \&truck, const std\+::vector$<$ \mbox{\hyperlink{structPallet}{Pallet}} $>$ \&pallets)
+\begin{DoxyCompactList}\small\item\em Solves the knapsack problem using brute-\/force. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structSolution}{Solution}} \mbox{\hyperlink{Algorithms_8cpp_a7df96369391b0926324f23452a3259af}{run\+Brute\+Force\+Backtracking}} (const \mbox{\hyperlink{structTruck}{Truck}} \&truck, const std\+::vector$<$ \mbox{\hyperlink{structPallet}{Pallet}} $>$ \&pallets)
+\begin{DoxyCompactList}\small\item\em Solves the knapsack problem using brute-\/force with backtracking. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structSolution}{Solution}} \mbox{\hyperlink{Algorithms_8cpp_a658daf73ee64a5115ece07bdad20966b}{run\+Dynamic\+Programming}} (const \mbox{\hyperlink{structTruck}{Truck}} \&truck, const std\+::vector$<$ \mbox{\hyperlink{structPallet}{Pallet}} $>$ \&pallets)
+\begin{DoxyCompactList}\small\item\em Solves the knapsack problem using dynamic programming. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{Algorithms_8cpp_a13227479b9349a77c4e091b50ea37612}{knapsack\+DP}} (const std\+::vector$<$ unsigned int $>$ \&values, const std\+::vector$<$ unsigned int $>$ \&weights, const std\+::vector$<$ unsigned int $>$ \&pallet\+IDs, unsigned int n, unsigned int max\+Weight, std\+::vector$<$ bool $>$ \&used\+Items)
+\begin{DoxyCompactList}\small\item\em Solves the 0/1 knapsack problem using dynamic programming. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{Algorithms_8cpp_a998161ec895e4eb0376b391ef1b6f31b}{knapsack\+Greedy}} (const std\+::vector$<$ unsigned int $>$ \&values, const std\+::vector$<$ unsigned int $>$ \&weights, unsigned int n, unsigned int max\+Weight, std\+::vector$<$ bool $>$ \&used\+Items)
+\begin{DoxyCompactList}\small\item\em Approximates the knapsack solution using a greedy heuristic. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structSolution}{Solution}} \mbox{\hyperlink{Algorithms_8cpp_a0cc4312616b40cf8919aeb0d753717e0}{run\+Greedy}} (const \mbox{\hyperlink{structTruck}{Truck}} \&truck, const std\+::vector$<$ \mbox{\hyperlink{structPallet}{Pallet}} $>$ \&pallets)
+\begin{DoxyCompactList}\small\item\em Solves the knapsack problem approximately using a greedy algorithm. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structSolution}{Solution}} \mbox{\hyperlink{Algorithms_8cpp_a49eb3743d5bf54f4f8883a57ca4474de}{run\+ILP}} (const \mbox{\hyperlink{structTruck}{Truck}} \&truck, const std\+::vector$<$ \mbox{\hyperlink{structPallet}{Pallet}} $>$ \&pallets)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{Algorithms_8cpp_a13227479b9349a77c4e091b50ea37612}\label{Algorithms_8cpp_a13227479b9349a77c4e091b50ea37612} 
+\index{Algorithms.cpp@{Algorithms.cpp}!knapsackDP@{knapsackDP}}
+\index{knapsackDP@{knapsackDP}!Algorithms.cpp@{Algorithms.cpp}}
+\doxysubsubsection{\texorpdfstring{knapsackDP()}{knapsackDP()}}
+{\footnotesize\ttfamily unsigned int knapsack\+DP (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ unsigned int $>$ \&}]{values,  }\item[{const std\+::vector$<$ unsigned int $>$ \&}]{weights,  }\item[{const std\+::vector$<$ unsigned int $>$ \&}]{pallet\+IDs,  }\item[{unsigned int}]{n,  }\item[{unsigned int}]{max\+Weight,  }\item[{std\+::vector$<$ bool $>$ \&}]{used\+Items }\end{DoxyParamCaption})}
+
+
+
+Solves the 0/1 knapsack problem using dynamic programming. 
+
+Helper for dynamic programming knapsack implementation.
+
+Constructs a DP table to compute the maximum profit for each subproblem defined by item count and remaining capacity. Also tracks the selected items.
+
+
+\begin{DoxyParams}{Parameters}
+{\em values} & Profit values of each pallet. \\
+\hline
+{\em weights} & Weights of each pallet. \\
+\hline
+{\em pallet\+IDs} & Unique IDs of the pallets (used to track selections). \\
+\hline
+{\em n} & Number of pallets. \\
+\hline
+{\em max\+Weight} & Maximum allowed weight (truck capacity). \\
+\hline
+{\em used\+Items} & Output vector marking selected items (true if chosen). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Maximum profit achievable under the weight constraint.
+\end{DoxyReturn}
+@complexity O(n \texorpdfstring{$\ast$}{*} W), where n is the number of pallets and W is the max weight. \Hypertarget{Algorithms_8cpp_a998161ec895e4eb0376b391ef1b6f31b}\label{Algorithms_8cpp_a998161ec895e4eb0376b391ef1b6f31b} 
+\index{Algorithms.cpp@{Algorithms.cpp}!knapsackGreedy@{knapsackGreedy}}
+\index{knapsackGreedy@{knapsackGreedy}!Algorithms.cpp@{Algorithms.cpp}}
+\doxysubsubsection{\texorpdfstring{knapsackGreedy()}{knapsackGreedy()}}
+{\footnotesize\ttfamily unsigned int knapsack\+Greedy (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ unsigned int $>$ \&}]{values,  }\item[{const std\+::vector$<$ unsigned int $>$ \&}]{weights,  }\item[{unsigned int}]{n,  }\item[{unsigned int}]{max\+Weight,  }\item[{std\+::vector$<$ bool $>$ \&}]{used\+Items }\end{DoxyParamCaption})}
+
+
+
+Approximates the knapsack solution using a greedy heuristic. 
+
+Helper function for greedy knapsack selection.
+
+Selects items in descending order of value-\/to-\/weight ratio until the weight limit is reached. This may not yield the optimal solution.
+
+
+\begin{DoxyParams}{Parameters}
+{\em values} & Profit values of the items. \\
+\hline
+{\em weights} & Corresponding weights of the items. \\
+\hline
+{\em n} & Number of items. \\
+\hline
+{\em max\+Weight} & Capacity of the knapsack. \\
+\hline
+{\em used\+Items} & Output vector marking which items were selected. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Total profit from the selected items.
+\end{DoxyReturn}
+@complexity O(n log n), due to sorting by value-\/to-\/weight ratio. \Hypertarget{Algorithms_8cpp_aab5ada2d4c025478fda0006ab19e8041}\label{Algorithms_8cpp_aab5ada2d4c025478fda0006ab19e8041} 
+\index{Algorithms.cpp@{Algorithms.cpp}!runBruteForce@{runBruteForce}}
+\index{runBruteForce@{runBruteForce}!Algorithms.cpp@{Algorithms.cpp}}
+\doxysubsubsection{\texorpdfstring{runBruteForce()}{runBruteForce()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSolution}{Solution}} run\+Brute\+Force (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structTruck}{Truck}} \&}]{truck,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structPallet}{Pallet}} $>$ \&}]{pallets }\end{DoxyParamCaption})}
+
+
+
+Solves the knapsack problem using brute-\/force. 
+
+Solves the knapsack problem using brute-\/force by evaluating all combinations.
+
+Explores every possible subset of pallets to find the one with the maximum profit without exceeding the truck\textquotesingle{}s weight capacity.
+
+
+\begin{DoxyParams}{Parameters}
+{\em truck} & The truck with a maximum weight capacity. \\
+\hline
+{\em pallets} & The list of pallets with profit and weight. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The optimal solution with maximum profit.
+\end{DoxyReturn}
+@complexity O(2\texorpdfstring{$^\wedge$}{\string^}n), where n is the number of pallets. \Hypertarget{Algorithms_8cpp_a7df96369391b0926324f23452a3259af}\label{Algorithms_8cpp_a7df96369391b0926324f23452a3259af} 
+\index{Algorithms.cpp@{Algorithms.cpp}!runBruteForceBacktracking@{runBruteForceBacktracking}}
+\index{runBruteForceBacktracking@{runBruteForceBacktracking}!Algorithms.cpp@{Algorithms.cpp}}
+\doxysubsubsection{\texorpdfstring{runBruteForceBacktracking()}{runBruteForceBacktracking()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSolution}{Solution}} run\+Brute\+Force\+Backtracking (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structTruck}{Truck}} \&}]{truck,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structPallet}{Pallet}} $>$ \&}]{pallets }\end{DoxyParamCaption})}
+
+
+
+Solves the knapsack problem using brute-\/force with backtracking. 
+
+Solves the knapsack problem using brute-\/force with backtracking to prune invalid paths.
+
+Similar to brute-\/force but avoids exploring branches that exceed capacity, improving performance by pruning invalid paths.
+
+
+\begin{DoxyParams}{Parameters}
+{\em truck} & The truck with a maximum weight capacity. \\
+\hline
+{\em pallets} & The list of pallets. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The optimal solution found via backtracking.
+\end{DoxyReturn}
+@complexity O(2\texorpdfstring{$^\wedge$}{\string^}n) in the worst case, but typically faster due to pruning. \Hypertarget{Algorithms_8cpp_a658daf73ee64a5115ece07bdad20966b}\label{Algorithms_8cpp_a658daf73ee64a5115ece07bdad20966b} 
+\index{Algorithms.cpp@{Algorithms.cpp}!runDynamicProgramming@{runDynamicProgramming}}
+\index{runDynamicProgramming@{runDynamicProgramming}!Algorithms.cpp@{Algorithms.cpp}}
+\doxysubsubsection{\texorpdfstring{runDynamicProgramming()}{runDynamicProgramming()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSolution}{Solution}} run\+Dynamic\+Programming (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structTruck}{Truck}} \&}]{truck,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structPallet}{Pallet}} $>$ \&}]{pallets }\end{DoxyParamCaption})}
+
+
+
+Solves the knapsack problem using dynamic programming. 
+
+Builds a DP table to compute the maximum profit for each subproblem, using optimal substructure and overlapping subproblems.
+
+
+\begin{DoxyParams}{Parameters}
+{\em truck} & The truck with a capacity limit. \\
+\hline
+{\em pallets} & The list of pallets. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The optimal solution based on DP.
+\end{DoxyReturn}
+@complexity O(n \texorpdfstring{$\ast$}{*} W), where n is the number of pallets and W is the truck\textquotesingle{}s capacity. \Hypertarget{Algorithms_8cpp_a0cc4312616b40cf8919aeb0d753717e0}\label{Algorithms_8cpp_a0cc4312616b40cf8919aeb0d753717e0} 
+\index{Algorithms.cpp@{Algorithms.cpp}!runGreedy@{runGreedy}}
+\index{runGreedy@{runGreedy}!Algorithms.cpp@{Algorithms.cpp}}
+\doxysubsubsection{\texorpdfstring{runGreedy()}{runGreedy()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSolution}{Solution}} run\+Greedy (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structTruck}{Truck}} \&}]{truck,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structPallet}{Pallet}} $>$ \&}]{pallets }\end{DoxyParamCaption})}
+
+
+
+Solves the knapsack problem approximately using a greedy algorithm. 
+
+Solves the knapsack problem using a greedy heuristic.
+
+Selects items in descending order of value-\/to-\/weight ratio until the truck is full. This does not guarantee an optimal solution, but it\textquotesingle{}s fast.
+
+
+\begin{DoxyParams}{Parameters}
+{\em truck} & The truck with a weight limit. \\
+\hline
+{\em pallets} & The list of pallets. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An approximate solution.
+\end{DoxyReturn}
+@complexity O(n log n), due to sorting by value-\/to-\/weight ratio. \Hypertarget{Algorithms_8cpp_a49eb3743d5bf54f4f8883a57ca4474de}\label{Algorithms_8cpp_a49eb3743d5bf54f4f8883a57ca4474de} 
+\index{Algorithms.cpp@{Algorithms.cpp}!runILP@{runILP}}
+\index{runILP@{runILP}!Algorithms.cpp@{Algorithms.cpp}}
+\doxysubsubsection{\texorpdfstring{runILP()}{runILP()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSolution}{Solution}} run\+ILP (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structTruck}{Truck}} \&}]{truck,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structPallet}{Pallet}} $>$ \&}]{pallets }\end{DoxyParamCaption})}
+

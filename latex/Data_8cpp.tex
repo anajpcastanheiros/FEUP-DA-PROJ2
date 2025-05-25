@@ -1,0 +1,51 @@
+\doxysection{src/\+Data.cpp File Reference}
+\hypertarget{Data_8cpp}{}\label{Data_8cpp}\index{src/Data.cpp@{src/Data.cpp}}
+{\ttfamily \#include "{}Data.\+h"{}}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+Include dependency graph for Data.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Data_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{Data_8cpp_ae3df9de052d1456cde5e6e49535248de}{parse\+Dataset}} (const std\+::string \&truck\+File\+Path, const std\+::string \&pallets\+File\+Path, \mbox{\hyperlink{structTruck}{Truck}} \&truck, std\+::vector$<$ \mbox{\hyperlink{structPallet}{Pallet}} $>$ \&pallets)
+\begin{DoxyCompactList}\small\item\em Parses truck and pallet data from CSV files. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{Data_8cpp_ae3df9de052d1456cde5e6e49535248de}\label{Data_8cpp_ae3df9de052d1456cde5e6e49535248de} 
+\index{Data.cpp@{Data.cpp}!parseDataset@{parseDataset}}
+\index{parseDataset@{parseDataset}!Data.cpp@{Data.cpp}}
+\doxysubsubsection{\texorpdfstring{parseDataset()}{parseDataset()}}
+{\footnotesize\ttfamily bool parse\+Dataset (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{truck\+File\+Path,  }\item[{const std\+::string \&}]{pallets\+File\+Path,  }\item[{\mbox{\hyperlink{structTruck}{Truck}} \&}]{truck,  }\item[{std\+::vector$<$ \mbox{\hyperlink{structPallet}{Pallet}} $>$ \&}]{pallets }\end{DoxyParamCaption})}
+
+
+
+Parses truck and pallet data from CSV files. 
+
+Loads truck and pallet data from CSV files.
+
+Opens the specified files, extracts the truck\textquotesingle{}s capacity from the truck file, and reads all pallet entries (ID, weight, profit) from the pallet file.
+
+
+\begin{DoxyParams}{Parameters}
+{\em truck\+File\+Path} & Path to the CSV file containing truck capacity (expects one row after header). \\
+\hline
+{\em pallets\+File\+Path} & Path to the CSV file containing pallet info. \\
+\hline
+{\em truck} & Output reference to the \doxylink{structTruck}{Truck} structure. \\
+\hline
+{\em pallets} & Output reference to a vector of \doxylink{structPallet}{Pallet} structs. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if parsing succeeded, false if files could not be opened.
+\end{DoxyReturn}
+@complexity O(n), where n is the number of pallet entries. 
