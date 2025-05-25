@@ -203,7 +203,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Maximum profit achievable under weight constraint.</dd></dl>
-<p>@complexity O(n * W)</p>
+<p>@complexity O(n * W) time, O(n * W) space.</p>
 <p>Helper for dynamic programming knapsack implementation.</p>
 <p>Constructs a DP table to compute the maximum profit for each subproblem defined by item count and remaining capacity. Also tracks the selected items.</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -218,7 +218,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Maximum profit achievable under the weight constraint.</dd></dl>
-<p>@complexity O(n * W), where n is the number of pallets and W is the max weight. </p>
+<p>@complexity O(n * W) time, O(n * W) space (DP table), where n is the number of pallets and W is the max weight. </p>
 
 </div>
 </div>
@@ -278,7 +278,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Total profit from selected items.</dd></dl>
-<p>@complexity O(n log n)</p>
+<p>@complexity O(n log n) time, O(n) space.</p>
 <p>Helper function for greedy knapsack selection.</p>
 <p>Selects items in descending order of value-to-weight ratio until the weight limit is reached. This may not yield the optimal solution.</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -292,7 +292,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Total profit from the selected items.</dd></dl>
-<p>@complexity O(n log n), due to sorting by value-to-weight ratio. </p>
+<p>@complexity O(n log n) time, due to sorting by value-to-weight ratio, O(n) space (sorted index list + selection vector) </p>
 
 </div>
 </div>
@@ -331,7 +331,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The optimal solution with maximum profit that fits in the truck.</dd></dl>
-<p>@complexity O(2^n), where n is the number of pallets.</p>
+<p>@complexity O(2^n) time, O(n) space (for recursion stack and candidate set), where n is the number of pallets.</p>
 <p>Solves the knapsack problem using brute-force by evaluating all combinations.</p>
 <p>Explores every possible subset of pallets to find the one with the maximum profit without exceeding the truck's weight capacity.</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -342,7 +342,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The optimal solution with maximum profit.</dd></dl>
-<p>@complexity O(2^n), where n is the number of pallets. </p>
+<p>@complexity O(2^n), O(n) space (for recursion stack and boolean vectors), where n is the number of pallets. </p>
 
 </div>
 </div>
@@ -381,7 +381,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The best valid solution found using backtracking.</dd></dl>
-<p>@complexity O(2^n) in the worst case, but faster due to pruning.</p>
+<p>@complexity O(2^n) time in the worst case, but faster due to pruning, O(n) space (recursion + state)</p>
 <p>Solves the knapsack problem using brute-force with backtracking to prune invalid paths.</p>
 <p>Similar to brute-force but avoids exploring branches that exceed capacity, improving performance by pruning invalid paths.</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -392,7 +392,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The optimal solution found via backtracking.</dd></dl>
-<p>@complexity O(2^n) in the worst case, but typically faster due to pruning. </p>
+<p>@complexity O(2^n) time in the worst case, but typically faster due to pruning, O(n) space (recursion and tracking state) </p>
 
 </div>
 </div>
@@ -431,7 +431,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The optimal solution computed via dynamic programming.</dd></dl>
-<p>@complexity O(n * W), where n is the number of pallets and W is the truck capacity.</p>
+<p>@complexity O(n * W) time, O(n * W) space (DP table), where n is the number of pallets and W is the truck capacity.</p>
 <p>Builds a DP table to compute the maximum profit for each subproblem, using optimal substructure and overlapping subproblems.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -441,7 +441,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The optimal solution based on DP.</dd></dl>
-<p>@complexity O(n * W), where n is the number of pallets and W is the truck's capacity. </p>
+<p>@complexity O(n * W) time, O(n * W) space (DP table), where n is the number of pallets and W is the truck's capacity. </p>
 
 </div>
 </div>
@@ -480,7 +480,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>An approximate solution using greedy selection.</dd></dl>
-<p>@complexity O(n log n), due to sorting by value-to-weight ratio.</p>
+<p>@complexity O(n log n) time due to sorting by value-to-weight ratio, O(n) space (sorted index list)</p>
 <p>Solves the knapsack problem using a greedy heuristic.</p>
 <p>Selects items in descending order of value-to-weight ratio until the truck is full. This does not guarantee an optimal solution, but it's fast.</p>
 <dl class="params"><dt>Parameters</dt><dd>

@@ -194,7 +194,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Maximum profit achievable under the weight constraint.</dd></dl>
-<p>@complexity O(n * W), where n is the number of pallets and W is the max weight. </p>
+<p>@complexity O(n * W) time, O(n * W) space (DP table), where n is the number of pallets and W is the max weight. </p>
 
 </div>
 </div>
@@ -256,7 +256,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Total profit from the selected items.</dd></dl>
-<p>@complexity O(n log n), due to sorting by value-to-weight ratio. </p>
+<p>@complexity O(n log n) time, due to sorting by value-to-weight ratio, O(n) space (sorted index list + selection vector) </p>
 
 </div>
 </div>
@@ -297,7 +297,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The optimal solution with maximum profit.</dd></dl>
-<p>@complexity O(2^n), where n is the number of pallets. </p>
+<p>@complexity O(2^n), O(n) space (for recursion stack and boolean vectors), where n is the number of pallets. </p>
 
 </div>
 </div>
@@ -338,7 +338,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The optimal solution found via backtracking.</dd></dl>
-<p>@complexity O(2^n) in the worst case, but typically faster due to pruning. </p>
+<p>@complexity O(2^n) time in the worst case, but typically faster due to pruning, O(n) space (recursion and tracking state) </p>
 
 </div>
 </div>
@@ -378,7 +378,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The optimal solution based on DP.</dd></dl>
-<p>@complexity O(n * W), where n is the number of pallets and W is the truck's capacity. </p>
+<p>@complexity O(n * W) time, O(n * W) space (DP table), where n is the number of pallets and W is the truck's capacity. </p>
 
 </div>
 </div>

@@ -17,7 +17,7 @@
  * @param pallets The list of pallets with profit and weight.
  * @return The optimal solution with maximum profit.
  *
- * @complexity O(2^n), where n is the number of pallets.
+ * @complexity O(2^n),  O(n) space (for recursion stack and boolean vectors), where n is the number of pallets.
  */
 Solution runBruteForce(const Truck& truck, const std::vector<Pallet>& pallets) {
     std::cout << "\n Running Brute-Force algorithm...\n";
@@ -68,11 +68,11 @@ Solution runBruteForce(const Truck& truck, const std::vector<Pallet>& pallets) {
 
             static unsigned int minPalletID = UINT_MAX; // initialize somewhere before loop
 
-if (!foundSol ||
-    totalValue > maxValue ||
-    (totalValue == maxValue && currentCount < minItems) ||
-    (totalValue == maxValue && currentCount == minItems /* current candidate's min pallet ID < minPalletID */))
-{
+	if (!foundSol ||
+    	totalValue > maxValue ||
+    	(totalValue == maxValue && currentCount < minItems) ||
+    	(totalValue == maxValue && currentCount == minItems /* current candidate's min pallet ID < minPalletID */))
+	{
     // Find min pallet id in current candidate
     unsigned int curMinID = UINT_MAX;
     for (unsigned int k = 0; k < n; ++k) {
@@ -90,7 +90,7 @@ if (!foundSol ||
             usedItems[k] = curCandidate[k];
         }
     }
-}
+	}
 
         }
 
@@ -127,7 +127,7 @@ if (!foundSol ||
  * @param pallets The list of pallets.
  * @return The optimal solution found via backtracking.
  *
- * @complexity O(2^n) in the worst case, but typically faster due to pruning.
+ * @complexity O(2^n) time in the worst case, but typically faster due to pruning, O(n) space (recursion and tracking state)
  */
 Solution runBruteForceBacktracking(const Truck& truck, const std::vector<Pallet>& pallets) {
     std::cout << "\nRunning Brute-Force with Backtracking...\n";
@@ -209,7 +209,7 @@ knapsackBTRec = [&](unsigned int curIndex, unsigned int remainingWeight, unsigne
  * @param pallets The list of pallets.
  * @return The optimal solution based on DP.
  *
- * @complexity O(n * W), where n is the number of pallets and W is the truck's capacity.
+ * @complexity O(n * W) time, O(n * W) space (DP table), where n is the number of pallets and W is the truck's capacity.
  */
 Solution runDynamicProgramming(const Truck& truck, const std::vector<Pallet>& pallets) {
     const unsigned int n = pallets.size();
@@ -250,7 +250,7 @@ Solution runDynamicProgramming(const Truck& truck, const std::vector<Pallet>& pa
  * @param usedItems Output vector marking selected items (true if chosen).
  * @return Maximum profit achievable under the weight constraint.
  *
- * @complexity O(n * W), where n is the number of pallets and W is the max weight.
+ * @complexity O(n * W) time, O(n * W) space (DP table), where n is the number of pallets and W is the max weight.
  */
 unsigned int knapsackDP(const std::vector<unsigned int>& values,
                        const std::vector<unsigned int>& weights,
@@ -335,7 +335,7 @@ unsigned int knapsackDP(const std::vector<unsigned int>& values,
  * @param usedItems Output vector marking which items were selected.
  * @return Total profit from the selected items.
  *
- * @complexity O(n log n), due to sorting by value-to-weight ratio.
+ * @complexity O(n log n) time, due to sorting by value-to-weight ratio, O(n) space (sorted index list + selection vector)
  */
 unsigned int knapsackGreedy(const std::vector<unsigned int>& values,
                             const std::vector<unsigned int>& weights,

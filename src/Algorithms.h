@@ -14,7 +14,7 @@
  * @param pallets The list of pallets with weights and profits.
  * @return The optimal solution with maximum profit that fits in the truck.
  *
- * @complexity O(2^n), where n is the number of pallets.
+ * @complexity O(2^n) time, O(n) space (for recursion stack and candidate set), where n is the number of pallets.
  */
 Solution runBruteForce(const Truck& truck, const std::vector<Pallet>& pallets);
 
@@ -25,7 +25,7 @@ Solution runBruteForce(const Truck& truck, const std::vector<Pallet>& pallets);
  * @param pallets The list of pallets.
  * @return The best valid solution found using backtracking.
  *
- * @complexity O(2^n) in the worst case, but faster due to pruning.
+ * @complexity O(2^n) time in the worst case, but faster due to pruning, O(n) space (recursion + state)
  */
 Solution runBruteForceBacktracking(const Truck& truck, const std::vector<Pallet>& pallets);
 
@@ -36,7 +36,7 @@ Solution runBruteForceBacktracking(const Truck& truck, const std::vector<Pallet>
  * @param pallets The list of pallets.
  * @return The optimal solution computed via dynamic programming.
  *
- * @complexity O(n * W), where n is the number of pallets and W is the truck capacity.
+ * @complexity O(n * W) time, O(n * W) space (DP table), where n is the number of pallets and W is the truck capacity.
  */
 Solution runDynamicProgramming(const Truck& truck, const std::vector<Pallet>& pallets);
 
@@ -51,7 +51,7 @@ Solution runDynamicProgramming(const Truck& truck, const std::vector<Pallet>& pa
  * @param usedItems Output vector marking selected items.
  * @return Maximum profit achievable under weight constraint.
  *
- * @complexity O(n * W)
+ * @complexity O(n * W) time, O(n * W) space.
  */
 unsigned int knapsackDP(const std::vector<unsigned int>& values,
                         const std::vector<unsigned int>& weights,
@@ -66,7 +66,7 @@ unsigned int knapsackDP(const std::vector<unsigned int>& values,
  * @param pallets The list of pallets.
  * @return An approximate solution using greedy selection.
  *
- * @complexity O(n log n), due to sorting by value-to-weight ratio.
+ * @complexity O(n log n) time  due to sorting by value-to-weight ratio, O(n) space (sorted index list)
  */
 Solution runGreedy(const Truck& truck, const std::vector<Pallet>& pallets);
 
@@ -80,7 +80,7 @@ Solution runGreedy(const Truck& truck, const std::vector<Pallet>& pallets);
  * @param usedItems Output vector indicating chosen items.
  * @return Total profit from selected items.
  *
- * @complexity O(n log n)
+ * @complexity O(n log n) time, O(n) space.
  */
 unsigned int knapsackGreedy(const std::vector<unsigned int>& values,
                             const std::vector<unsigned int>& weights,

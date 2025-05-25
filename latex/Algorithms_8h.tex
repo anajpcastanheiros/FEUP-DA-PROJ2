@@ -1,16 +1,14 @@
 \doxysection{src/\+Algorithms.h File Reference}
 \hypertarget{Algorithms_8h}{}\label{Algorithms_8h}\index{src/Algorithms.h@{src/Algorithms.h}}
 {\ttfamily \#include "{}Data.\+h"{}}\newline
-Include dependency graph for Algorithms.\+h\+:
-\nopagebreak
+Include dependency graph for Algorithms.\+h\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=190pt]{Algorithms_8h__incl}
 \end{center}
 \end{figure}
-This graph shows which files directly or indirectly include this file\+:
-\nopagebreak
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -65,7 +63,7 @@ Helper for dynamic programming knapsack implementation.
 \begin{DoxyReturn}{Returns}
 Maximum profit achievable under weight constraint.
 \end{DoxyReturn}
-@complexity O(n \texorpdfstring{$\ast$}{*} W)
+@complexity O(n \texorpdfstring{$\ast$}{*} W) time, O(n \texorpdfstring{$\ast$}{*} W) space.
 
 Helper for dynamic programming knapsack implementation.
 
@@ -89,7 +87,7 @@ Constructs a DP table to compute the maximum profit for each subproblem defined 
 \begin{DoxyReturn}{Returns}
 Maximum profit achievable under the weight constraint.
 \end{DoxyReturn}
-@complexity O(n \texorpdfstring{$\ast$}{*} W), where n is the number of pallets and W is the max weight. \Hypertarget{Algorithms_8h_a998161ec895e4eb0376b391ef1b6f31b}\label{Algorithms_8h_a998161ec895e4eb0376b391ef1b6f31b} 
+@complexity O(n \texorpdfstring{$\ast$}{*} W) time, O(n \texorpdfstring{$\ast$}{*} W) space (DP table), where n is the number of pallets and W is the max weight. \Hypertarget{Algorithms_8h_a998161ec895e4eb0376b391ef1b6f31b}\label{Algorithms_8h_a998161ec895e4eb0376b391ef1b6f31b} 
 \index{Algorithms.h@{Algorithms.h}!knapsackGreedy@{knapsackGreedy}}
 \index{knapsackGreedy@{knapsackGreedy}!Algorithms.h@{Algorithms.h}}
 \doxysubsubsection{\texorpdfstring{knapsackGreedy()}{knapsackGreedy()}}
@@ -115,7 +113,7 @@ Helper function for greedy knapsack selection.
 \begin{DoxyReturn}{Returns}
 Total profit from selected items.
 \end{DoxyReturn}
-@complexity O(n log n)
+@complexity O(n log n) time, O(n) space.
 
 Helper function for greedy knapsack selection.
 
@@ -137,7 +135,7 @@ Selects items in descending order of value-\/to-\/weight ratio until the weight 
 \begin{DoxyReturn}{Returns}
 Total profit from the selected items.
 \end{DoxyReturn}
-@complexity O(n log n), due to sorting by value-\/to-\/weight ratio. \Hypertarget{Algorithms_8h_aab5ada2d4c025478fda0006ab19e8041}\label{Algorithms_8h_aab5ada2d4c025478fda0006ab19e8041} 
+@complexity O(n log n) time, due to sorting by value-\/to-\/weight ratio, O(n) space (sorted index list + selection vector) \Hypertarget{Algorithms_8h_aab5ada2d4c025478fda0006ab19e8041}\label{Algorithms_8h_aab5ada2d4c025478fda0006ab19e8041} 
 \index{Algorithms.h@{Algorithms.h}!runBruteForce@{runBruteForce}}
 \index{runBruteForce@{runBruteForce}!Algorithms.h@{Algorithms.h}}
 \doxysubsubsection{\texorpdfstring{runBruteForce()}{runBruteForce()}}
@@ -157,7 +155,7 @@ Solves the knapsack problem using brute-\/force by evaluating all combinations.
 \begin{DoxyReturn}{Returns}
 The optimal solution with maximum profit that fits in the truck.
 \end{DoxyReturn}
-@complexity O(2\texorpdfstring{$^\wedge$}{\string^}n), where n is the number of pallets.
+@complexity O(2\texorpdfstring{$^\wedge$}{\string^}n) time, O(n) space (for recursion stack and candidate set), where n is the number of pallets.
 
 Solves the knapsack problem using brute-\/force by evaluating all combinations.
 
@@ -173,7 +171,7 @@ Explores every possible subset of pallets to find the one with the maximum profi
 \begin{DoxyReturn}{Returns}
 The optimal solution with maximum profit.
 \end{DoxyReturn}
-@complexity O(2\texorpdfstring{$^\wedge$}{\string^}n), where n is the number of pallets. \Hypertarget{Algorithms_8h_a7df96369391b0926324f23452a3259af}\label{Algorithms_8h_a7df96369391b0926324f23452a3259af} 
+@complexity O(2\texorpdfstring{$^\wedge$}{\string^}n), O(n) space (for recursion stack and boolean vectors), where n is the number of pallets. \Hypertarget{Algorithms_8h_a7df96369391b0926324f23452a3259af}\label{Algorithms_8h_a7df96369391b0926324f23452a3259af} 
 \index{Algorithms.h@{Algorithms.h}!runBruteForceBacktracking@{runBruteForceBacktracking}}
 \index{runBruteForceBacktracking@{runBruteForceBacktracking}!Algorithms.h@{Algorithms.h}}
 \doxysubsubsection{\texorpdfstring{runBruteForceBacktracking()}{runBruteForceBacktracking()}}
@@ -193,7 +191,7 @@ Solves the knapsack problem using brute-\/force with backtracking to prune inval
 \begin{DoxyReturn}{Returns}
 The best valid solution found using backtracking.
 \end{DoxyReturn}
-@complexity O(2\texorpdfstring{$^\wedge$}{\string^}n) in the worst case, but faster due to pruning.
+@complexity O(2\texorpdfstring{$^\wedge$}{\string^}n) time in the worst case, but faster due to pruning, O(n) space (recursion + state)
 
 Solves the knapsack problem using brute-\/force with backtracking to prune invalid paths.
 
@@ -209,7 +207,7 @@ Similar to brute-\/force but avoids exploring branches that exceed capacity, imp
 \begin{DoxyReturn}{Returns}
 The optimal solution found via backtracking.
 \end{DoxyReturn}
-@complexity O(2\texorpdfstring{$^\wedge$}{\string^}n) in the worst case, but typically faster due to pruning. \Hypertarget{Algorithms_8h_a658daf73ee64a5115ece07bdad20966b}\label{Algorithms_8h_a658daf73ee64a5115ece07bdad20966b} 
+@complexity O(2\texorpdfstring{$^\wedge$}{\string^}n) time in the worst case, but typically faster due to pruning, O(n) space (recursion and tracking state) \Hypertarget{Algorithms_8h_a658daf73ee64a5115ece07bdad20966b}\label{Algorithms_8h_a658daf73ee64a5115ece07bdad20966b} 
 \index{Algorithms.h@{Algorithms.h}!runDynamicProgramming@{runDynamicProgramming}}
 \index{runDynamicProgramming@{runDynamicProgramming}!Algorithms.h@{Algorithms.h}}
 \doxysubsubsection{\texorpdfstring{runDynamicProgramming()}{runDynamicProgramming()}}
@@ -229,7 +227,7 @@ Solves the knapsack problem using dynamic programming.
 \begin{DoxyReturn}{Returns}
 The optimal solution computed via dynamic programming.
 \end{DoxyReturn}
-@complexity O(n \texorpdfstring{$\ast$}{*} W), where n is the number of pallets and W is the truck capacity.
+@complexity O(n \texorpdfstring{$\ast$}{*} W) time, O(n \texorpdfstring{$\ast$}{*} W) space (DP table), where n is the number of pallets and W is the truck capacity.
 
 Builds a DP table to compute the maximum profit for each subproblem, using optimal substructure and overlapping subproblems.
 
@@ -243,7 +241,7 @@ Builds a DP table to compute the maximum profit for each subproblem, using optim
 \begin{DoxyReturn}{Returns}
 The optimal solution based on DP.
 \end{DoxyReturn}
-@complexity O(n \texorpdfstring{$\ast$}{*} W), where n is the number of pallets and W is the truck\textquotesingle{}s capacity. \Hypertarget{Algorithms_8h_a0cc4312616b40cf8919aeb0d753717e0}\label{Algorithms_8h_a0cc4312616b40cf8919aeb0d753717e0} 
+@complexity O(n \texorpdfstring{$\ast$}{*} W) time, O(n \texorpdfstring{$\ast$}{*} W) space (DP table), where n is the number of pallets and W is the truck\textquotesingle{}s capacity. \Hypertarget{Algorithms_8h_a0cc4312616b40cf8919aeb0d753717e0}\label{Algorithms_8h_a0cc4312616b40cf8919aeb0d753717e0} 
 \index{Algorithms.h@{Algorithms.h}!runGreedy@{runGreedy}}
 \index{runGreedy@{runGreedy}!Algorithms.h@{Algorithms.h}}
 \doxysubsubsection{\texorpdfstring{runGreedy()}{runGreedy()}}
@@ -263,7 +261,7 @@ Solves the knapsack problem using a greedy heuristic.
 \begin{DoxyReturn}{Returns}
 An approximate solution using greedy selection.
 \end{DoxyReturn}
-@complexity O(n log n), due to sorting by value-\/to-\/weight ratio.
+@complexity O(n log n) time due to sorting by value-\/to-\/weight ratio, O(n) space (sorted index list)
 
 Solves the knapsack problem using a greedy heuristic.
 

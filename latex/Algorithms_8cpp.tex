@@ -4,8 +4,7 @@
 {\ttfamily \#include $<$iostream$>$}\newline
 {\ttfamily \#include $<$functional$>$}\newline
 {\ttfamily \#include $<$climits$>$}\newline
-Include dependency graph for Algorithms.\+cpp\+:
-\nopagebreak
+Include dependency graph for Algorithms.\+cpp\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -64,7 +63,7 @@ Constructs a DP table to compute the maximum profit for each subproblem defined 
 \begin{DoxyReturn}{Returns}
 Maximum profit achievable under the weight constraint.
 \end{DoxyReturn}
-@complexity O(n \texorpdfstring{$\ast$}{*} W), where n is the number of pallets and W is the max weight. \Hypertarget{Algorithms_8cpp_a998161ec895e4eb0376b391ef1b6f31b}\label{Algorithms_8cpp_a998161ec895e4eb0376b391ef1b6f31b} 
+@complexity O(n \texorpdfstring{$\ast$}{*} W) time, O(n \texorpdfstring{$\ast$}{*} W) space (DP table), where n is the number of pallets and W is the max weight. \Hypertarget{Algorithms_8cpp_a998161ec895e4eb0376b391ef1b6f31b}\label{Algorithms_8cpp_a998161ec895e4eb0376b391ef1b6f31b} 
 \index{Algorithms.cpp@{Algorithms.cpp}!knapsackGreedy@{knapsackGreedy}}
 \index{knapsackGreedy@{knapsackGreedy}!Algorithms.cpp@{Algorithms.cpp}}
 \doxysubsubsection{\texorpdfstring{knapsackGreedy()}{knapsackGreedy()}}
@@ -94,7 +93,7 @@ Selects items in descending order of value-\/to-\/weight ratio until the weight 
 \begin{DoxyReturn}{Returns}
 Total profit from the selected items.
 \end{DoxyReturn}
-@complexity O(n log n), due to sorting by value-\/to-\/weight ratio. \Hypertarget{Algorithms_8cpp_aab5ada2d4c025478fda0006ab19e8041}\label{Algorithms_8cpp_aab5ada2d4c025478fda0006ab19e8041} 
+@complexity O(n log n) time, due to sorting by value-\/to-\/weight ratio, O(n) space (sorted index list + selection vector) \Hypertarget{Algorithms_8cpp_aab5ada2d4c025478fda0006ab19e8041}\label{Algorithms_8cpp_aab5ada2d4c025478fda0006ab19e8041} 
 \index{Algorithms.cpp@{Algorithms.cpp}!runBruteForce@{runBruteForce}}
 \index{runBruteForce@{runBruteForce}!Algorithms.cpp@{Algorithms.cpp}}
 \doxysubsubsection{\texorpdfstring{runBruteForce()}{runBruteForce()}}
@@ -118,7 +117,7 @@ Explores every possible subset of pallets to find the one with the maximum profi
 \begin{DoxyReturn}{Returns}
 The optimal solution with maximum profit.
 \end{DoxyReturn}
-@complexity O(2\texorpdfstring{$^\wedge$}{\string^}n), where n is the number of pallets. \Hypertarget{Algorithms_8cpp_a7df96369391b0926324f23452a3259af}\label{Algorithms_8cpp_a7df96369391b0926324f23452a3259af} 
+@complexity O(2\texorpdfstring{$^\wedge$}{\string^}n), O(n) space (for recursion stack and boolean vectors), where n is the number of pallets. \Hypertarget{Algorithms_8cpp_a7df96369391b0926324f23452a3259af}\label{Algorithms_8cpp_a7df96369391b0926324f23452a3259af} 
 \index{Algorithms.cpp@{Algorithms.cpp}!runBruteForceBacktracking@{runBruteForceBacktracking}}
 \index{runBruteForceBacktracking@{runBruteForceBacktracking}!Algorithms.cpp@{Algorithms.cpp}}
 \doxysubsubsection{\texorpdfstring{runBruteForceBacktracking()}{runBruteForceBacktracking()}}
@@ -142,7 +141,7 @@ Similar to brute-\/force but avoids exploring branches that exceed capacity, imp
 \begin{DoxyReturn}{Returns}
 The optimal solution found via backtracking.
 \end{DoxyReturn}
-@complexity O(2\texorpdfstring{$^\wedge$}{\string^}n) in the worst case, but typically faster due to pruning. \Hypertarget{Algorithms_8cpp_a658daf73ee64a5115ece07bdad20966b}\label{Algorithms_8cpp_a658daf73ee64a5115ece07bdad20966b} 
+@complexity O(2\texorpdfstring{$^\wedge$}{\string^}n) time in the worst case, but typically faster due to pruning, O(n) space (recursion and tracking state) \Hypertarget{Algorithms_8cpp_a658daf73ee64a5115ece07bdad20966b}\label{Algorithms_8cpp_a658daf73ee64a5115ece07bdad20966b} 
 \index{Algorithms.cpp@{Algorithms.cpp}!runDynamicProgramming@{runDynamicProgramming}}
 \index{runDynamicProgramming@{runDynamicProgramming}!Algorithms.cpp@{Algorithms.cpp}}
 \doxysubsubsection{\texorpdfstring{runDynamicProgramming()}{runDynamicProgramming()}}
@@ -164,7 +163,7 @@ Builds a DP table to compute the maximum profit for each subproblem, using optim
 \begin{DoxyReturn}{Returns}
 The optimal solution based on DP.
 \end{DoxyReturn}
-@complexity O(n \texorpdfstring{$\ast$}{*} W), where n is the number of pallets and W is the truck\textquotesingle{}s capacity. \Hypertarget{Algorithms_8cpp_a0cc4312616b40cf8919aeb0d753717e0}\label{Algorithms_8cpp_a0cc4312616b40cf8919aeb0d753717e0} 
+@complexity O(n \texorpdfstring{$\ast$}{*} W) time, O(n \texorpdfstring{$\ast$}{*} W) space (DP table), where n is the number of pallets and W is the truck\textquotesingle{}s capacity. \Hypertarget{Algorithms_8cpp_a0cc4312616b40cf8919aeb0d753717e0}\label{Algorithms_8cpp_a0cc4312616b40cf8919aeb0d753717e0} 
 \index{Algorithms.cpp@{Algorithms.cpp}!runGreedy@{runGreedy}}
 \index{runGreedy@{runGreedy}!Algorithms.cpp@{Algorithms.cpp}}
 \doxysubsubsection{\texorpdfstring{runGreedy()}{runGreedy()}}
