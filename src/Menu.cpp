@@ -30,7 +30,7 @@ void Menu::displayMainMenu() {
 
 bool Menu::loadDataset() {
     std::string choice;
-    std::cout << "Select dataset option:\n";
+    std::cout << "\n====Select dataset option====\n";
     std::cout << "1. Predefined dataset\n";
     std::cout << "2. Custom dataset\n";
     std::cout << "Enter choice (1-2): ";
@@ -39,7 +39,7 @@ bool Menu::loadDataset() {
     std::string truckFilePath, palletsFilePath;
 
     if (choice == "1") {
-        std::cout << "Enter dataset ID (e.g., 01, 05, 10): ";
+        std::cout << "\nEnter dataset ID: ";
         std::getline(std::cin >> std::ws, datasetId);
 
         int idNum = std::stoi(datasetId);
@@ -187,7 +187,7 @@ void Menu::runAlgorithmDirect() {
         std::cout << "No results to display.\n";
     }
 
-    std::cout << "Press any key to continue: ";
+    std::cout << "Press Enter to continue: ";
     std::cin.get();
 }
 
@@ -230,6 +230,6 @@ void Menu::runAlgorithmWithEvaluation() {
         std::cout << "No results to display.\n";
     }
 
-    std::cout << "Press any key to continue...";
+    std::cout << "Press Enter to continue...";
     std::cin.get();
 }

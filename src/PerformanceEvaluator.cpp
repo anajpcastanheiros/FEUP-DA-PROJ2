@@ -13,7 +13,7 @@ struct PerformanceResult {
     std::string datasetName;
     double executionTime;      // seconds
     unsigned long long profit; // output metric
-    size_t palletsCount;       // output metric
+    size_t palletsCount;
 };
 
 PerformanceResult timeAndLogAlgorithm(
@@ -43,7 +43,8 @@ PerformanceResult timeAndLogAlgorithm(
              << datasetName << ","
              << duration << ","
              << sol.totalProfit << ","
-             << sol.pallets.size() << "\n";
+             << sol.pallets.size() << ","
+        << pallets.size() << "\n";
         file.close();
     } else {
         std::cerr << "Error: could not open results/timing.csv for writing.\n";

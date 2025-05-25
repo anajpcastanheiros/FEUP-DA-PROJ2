@@ -11,6 +11,7 @@ set(SOURCES
         src/Data.cpp
         src/Algorithms.cpp
         src/PerformanceEvaluator.cpp
+        src/BatchEvaluator.cpp
 )
 
 add_executable(App ${SOURCES})

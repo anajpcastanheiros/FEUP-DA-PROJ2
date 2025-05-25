@@ -1,1 +1,0 @@
-/usr/bin/c++ CMakeFiles/App.dir/src/main.cpp.o CMakeFiles/App.dir/src/Menu.cpp.o CMakeFiles/App.dir/src/Data.cpp.o CMakeFiles/App.dir/src/Algorithms.cpp.o CMakeFiles/App.dir/src/PerformanceEvaluator.cpp.o -o App 
