@@ -31,3 +31,6 @@ The goal of this project is to optimize the packing of pallets in a delivery tru
 
 * The project was developed collaboratively to enhance teamwork and project management skills.
 * A concise demo presentation was delivered to showcase the functionalities and the trade-offs between different algorithms.
+
+## Project Presentation
+[📄 Project Presentation (PDF)](Project_Presentation.pdf)
